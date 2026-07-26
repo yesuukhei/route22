@@ -93,3 +93,52 @@
     @apply bg-primary/20 text-foreground;
   }
 }
+
+/* iOS-style sideways page slides (out-in — safe for sticky scroll sections) */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition:
+    transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform, opacity;
+}
+
+/* Forward: leave ← , enter from → */
+.slide-left-enter-from {
+  opacity: 0.001;
+  transform: translate3d(100%, 0, 0);
+}
+
+.slide-left-leave-to {
+  opacity: 0.001;
+  transform: translate3d(-28%, 0, 0);
+}
+
+/* Back: leave → , enter from ← */
+.slide-right-enter-from {
+  opacity: 0.001;
+  transform: translate3d(-100%, 0, 0);
+}
+
+.slide-right-leave-to {
+  opacity: 0.001;
+  transform: translate3d(28%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-left-enter-active,
+  .slide-left-leave-active,
+  .slide-right-enter-active,
+  .slide-right-leave-active {
+    transition: opacity 0.01ms;
+  }
+
+  .slide-left-enter-from,
+  .slide-left-leave-to,
+  .slide-right-enter-from,
+  .slide-right-leave-to {
+    transform: none;
+  }
+}

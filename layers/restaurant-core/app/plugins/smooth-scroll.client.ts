@@ -14,8 +14,15 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const coarsePointer = window.matchMedia('(pointer: coarse)').matches
+  const router = useRouter()
 
   if (reduceMotion || coarsePointer) {
+    router.beforeEach((to, from) => {
+      if (to.path !== from.path && !to.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      }
+    })
+
     return {
       provide: {
         lenis: null as Lenis | null,
@@ -51,6 +58,13 @@ export default defineNuxtPlugin((nuxtApp) => {
       duration: options?.immediate ? 0 : undefined,
     })
   }
+
+  router.beforeEach((to, from) => {
+    // Reset scroll as soon as we leave a page so the next view fades in at top.
+    if (to.path !== from.path && !to.hash) {
+      lenis.scrollTo(0, { immediate: true })
+    }
+  })
 
   nuxtApp.hook('app:beforeUnmount', () => {
     gsap.ticker.remove(tick)
