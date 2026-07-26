@@ -1,0 +1,28 @@
+/* Route 22 — Modern European dining */
+@theme {
+  --color-background: #121211;
+  --color-surface: #f2f0eb;
+  --color-surface-soft: #f8f7f4;
+  /* Logo green sampled from /logo.jpg */
+  --color-primary: #446b62;
+  --color-secondary: #121211;
+  --color-accent: #5a8579;
+  --color-foreground: #161615;
+  --color-foreground-light: #f2f0eb;
+  --color-muted: #6d6962;
+  --color-border: #d5d1c8;
+  --color-error: #8b3f35;
+  --color-success: #4d5a4f;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --radius-sm: 1rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+
+  --spacing-header: 4.3rem;
+}

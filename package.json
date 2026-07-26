@@ -1,0 +1,16 @@
+{
+  "name": "restaurant-platform",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "layers/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @restaurant/route-22",
+    "build": "npm run build -w @restaurant/route-22",
+    "preview": "npm run preview -w @restaurant/route-22",
+    "generate": "npm run generate -w @restaurant/route-22",
+    "typecheck": "npm run typecheck -w @restaurant/route-22",
+    "lint": "npm run lint -w @restaurant/route-22"
+  }
+}
