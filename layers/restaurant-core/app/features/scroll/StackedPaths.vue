@@ -180,9 +180,9 @@ onUnmounted(() => {
           decoding="async"
         >
 
-        <!-- Light grade — let the room photo lead -->
+        <!-- Light grade — keep brick / flowers / light readable -->
         <div
-          class="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,12,11,.28)_0%,rgba(12,12,11,.06)_40%,rgba(12,12,11,.45)_78%,rgba(12,12,11,.78)_100%)]"
+          class="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,12,11,.18)_0%,rgba(12,12,11,.02)_38%,rgba(12,12,11,.28)_72%,rgba(12,12,11,.62)_100%)]"
           aria-hidden="true"
         />
 
@@ -240,7 +240,7 @@ onUnmounted(() => {
           decoding="async"
         >
         <div
-          class="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,12,11,.12)_0%,rgba(12,12,11,.72)_100%)]"
+          class="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,12,11,.06)_0%,rgba(12,12,11,.55)_100%)]"
           aria-hidden="true"
         />
         <div class="relative z-10 flex min-h-[78svh] flex-col justify-end px-5 pb-10 pt-24">

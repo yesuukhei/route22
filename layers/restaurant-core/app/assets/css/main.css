@@ -142,3 +142,45 @@
     transform: none;
   }
 }
+
+/* Menu list drawer — side panel desktop, sheet mobile */
+.menu-drawer-fade-enter-active,
+.menu-drawer-fade-leave-active {
+  transition: opacity 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.menu-drawer-fade-enter-from,
+.menu-drawer-fade-leave-to {
+  opacity: 0;
+}
+
+.menu-drawer-panel-enter-active,
+.menu-drawer-panel-leave-active {
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.menu-drawer-panel-enter-from,
+.menu-drawer-panel-leave-to {
+  transform: translate3d(0, 100%, 0);
+}
+
+@media (min-width: 768px) {
+  .menu-drawer-panel-enter-from,
+  .menu-drawer-panel-leave-to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-drawer-fade-enter-active,
+  .menu-drawer-fade-leave-active,
+  .menu-drawer-panel-enter-active,
+  .menu-drawer-panel-leave-active {
+    transition: opacity 0.01ms;
+  }
+
+  .menu-drawer-panel-enter-from,
+  .menu-drawer-panel-leave-to {
+    transform: none;
+  }
+}

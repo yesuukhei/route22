@@ -1,22 +1,36 @@
 <script setup lang="ts">
 import type { NavItem, RestaurantConfig } from '../../types/restaurant'
+import { toTelHref } from '../../utils/phone'
 
-defineProps<{
+const props = defineProps<{
   restaurant: RestaurantConfig
   nav: NavItem[]
 }>()
+
+const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone))
 </script>
 
 <template>
-  <footer class="bg-background text-foreground-light">
-    <div class="mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 py-20 md:grid-cols-[1.4fr_1fr_1fr]">
+  <footer
+    class="bg-background text-foreground-light"
+    itemscope
+    itemtype="https://schema.org/Restaurant"
+  >
+    <meta itemprop="name" :content="restaurant.name">
+    <div class="mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 py-20 md:grid-cols-2 lg:grid-cols-4">
       <div>
-        <p class="m-0 font-display text-4xl font-extrabold tracking-[-0.04em]">{{ restaurant.name }}</p>
-        <p class="mt-4 max-w-[22rem] text-lg leading-[1.65] text-foreground-light/65">{{ restaurant.tagline }}</p>
+        <p class="m-0 font-display text-4xl font-extrabold tracking-[-0.04em]">
+          {{ restaurant.name }}
+        </p>
+        <p class="mt-4 max-w-[22rem] text-lg leading-[1.65] text-foreground-light/65">
+          {{ restaurant.tagline }}
+        </p>
       </div>
 
       <div>
-        <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">Explore</p>
+        <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
+          Explore
+        </p>
         <nav class="mt-4 grid gap-3" aria-label="Footer">
           <a
             v-for="item in nav"
@@ -30,25 +44,84 @@ defineProps<{
       </div>
 
       <div>
-        <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">Visit</p>
+        <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
+          Visit
+        </p>
         <ul class="mt-4 grid list-none gap-3 p-0 text-foreground-light/75">
-          <li>{{ restaurant.contact.address }}</li>
-          <li>
-            <a :href="`tel:${restaurant.contact.phone}`" class="text-inherit no-underline hover:text-foreground-light">
-              {{ restaurant.contact.phone }}
-            </a>
+          <li itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+            <span itemprop="streetAddress">{{ restaurant.contact.address }}</span>
           </li>
           <li>
-            <a :href="`mailto:${restaurant.contact.email}`" class="text-inherit no-underline hover:text-foreground-light">
+            <a
+              v-if="phoneHref"
+              :href="phoneHref"
+              class="text-inherit no-underline hover:text-foreground-light"
+              itemprop="telephone"
+            >
+              {{ restaurant.contact.phone }}
+            </a>
+            <span v-else itemprop="telephone">{{ restaurant.contact.phone }}</span>
+          </li>
+          <li>
+            <a
+              :href="`mailto:${restaurant.contact.email}`"
+              class="text-inherit no-underline hover:text-foreground-light"
+              itemprop="email"
+            >
               {{ restaurant.contact.email }}
+            </a>
+          </li>
+          <li v-if="restaurant.contact.mapUrl">
+            <a
+              :href="restaurant.contact.mapUrl"
+              class="text-inherit underline underline-offset-4 hover:text-foreground-light"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Maps
             </a>
           </li>
         </ul>
       </div>
+
+      <div>
+        <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
+          Hours
+        </p>
+        <ul class="mt-4 grid list-none gap-3 p-0 text-foreground-light/75">
+          <li
+            v-for="item in restaurant.hours"
+            :key="item.label"
+          >
+            <span class="block text-foreground-light/90">{{ item.label }}</span>
+            <span class="text-foreground-light/60">{{ item.value }}</span>
+            <span
+              v-if="item.placeholder"
+              class="mt-0.5 block text-xs text-foreground-light/40"
+            >
+              Confirm before you visit
+            </span>
+          </li>
+        </ul>
+
+        <template v-if="restaurant.social.length">
+          <p class="mt-8 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
+            Follow
+          </p>
+          <SiteSocialLinks
+            class="mt-3"
+            tone="light"
+            schema-same-as
+            :links="restaurant.social"
+          />
+        </template>
+      </div>
     </div>
 
     <div class="mx-auto w-[min(100%-2rem,72rem)] border-t border-foreground-light/10 py-5">
-      <p class="m-0 text-sm text-foreground-light/45">{{ restaurant.disclaimer }}</p>
+      <p class="m-0 text-sm text-foreground-light/45">
+        {{ restaurant.disclaimer }}
+      </p>
     </div>
   </footer>
 </template>

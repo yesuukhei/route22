@@ -1,10 +1,11 @@
 export const cateringContent = {
-  title: 'Catering & gatherings',
+  title: 'Private dining & catering',
   description:
-    'Private rooms, office lunches, and buyouts — the planning form for closed gatherings.',
-  body: 'Tell us the date, headcount, and style of gathering. We’ll follow up to confirm what’s possible — nothing is booked until Route 22 replies.',
-  primaryLabel: 'Call about catering',
-  formTitle: 'Send a catering inquiry',
+    'Birthdays, corporate lunches, private rooms, and buyouts — plan the gathering with Route 22.',
+  body: 'Tell us the date, headcount, and style of evening. We’ll follow up to confirm what’s possible — nothing is booked until Route 22 replies.',
+  primaryLabel: 'Call',
+  secondaryLabel: 'Send inquiry',
+  formTitle: 'Send a gathering inquiry',
   images: [
     {
       src: 'https://scontent.fuln6-3.fna.fbcdn.net/v/t1.6435-9/58689346_427371814663184_1616921175374430208_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1080&ctp=s1080x1080&_nc_cat=103&ccb=1-7&_nc_sid=cf85f3&_nc_ohc=FTdmdonRB0gQ7kNvwGQS_MD&_nc_oc=AdoV-eia9jX_eyPvtnf3yDZuJf2TIq9q1Gumw_TjKorkvgb8Y-WU_JlumoDZuBYp1TrjBVdUAIVTUL3Ia2UyM6YR&_nc_zt=23&_nc_ht=scontent.fuln6-3.fna&_nc_gid=6XfTRxWFIF1zvGzViH95AA&_nc_ss=7b2a8&oh=00_AQAeZH87yTZgG2RmmHMhk5AhNwI8ZfpLEle-BFYL3YGO3Q&oe=6A8D8EFC',

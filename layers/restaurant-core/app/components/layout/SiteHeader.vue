@@ -25,10 +25,25 @@ let lastY = 0
 const TOP_REVEAL = 48
 const DELTA = 8
 
-/** Transparent-over-hero only on the homepage. Inner pages stay solid. */
+/** Transparent-over-hero on home; dark theater chrome on /menu. */
 const isHome = computed(() => route.path === '/')
+const isMenu = computed(() => route.path === '/menu')
 
-const solid = computed(() => !isHome.value || scrolled.value || open.value)
+/**
+ * Header surface tone:
+ * - transparent: over dark hero / menu theater
+ * - dark: solid dark glass (menu scrolled, mobile open)
+ * - light: cream solid (home scrolled, other pages)
+ */
+const chrome = computed<'transparent' | 'dark' | 'light'>(() => {
+  if (open.value) return 'dark'
+  if (isMenu.value) return scrolled.value ? 'dark' : 'transparent'
+  if (isHome.value) return scrolled.value ? 'light' : 'transparent'
+  return 'light'
+})
+
+/** Light-on-dark nav / marks (transparent or dark chrome). */
+const onDark = computed(() => chrome.value !== 'light')
 
 /**
  * Hero pin fade only on home.
@@ -166,11 +181,9 @@ onUnmounted(() => {
     <div
       :class="[
         'box-border h-header border-b transition-[background-color,border-color,backdrop-filter,color] duration-300',
-        open
-          ? 'border-foreground-light/10 bg-[#121211] text-foreground-light'
-          : solid
-            ? 'border-border/80 bg-surface/95 text-foreground backdrop-blur-md'
-            : 'border-transparent bg-transparent text-foreground-light',
+        chrome === 'light' && 'border-border/80 bg-surface/95 text-foreground backdrop-blur-md',
+        chrome === 'dark' && 'border-foreground-light/10 bg-background/95 text-foreground-light backdrop-blur-md',
+        chrome === 'transparent' && 'border-transparent bg-transparent text-foreground-light',
       ]"
     >
       <!-- Centered logo: nav left · mark center · Reserve right -->
@@ -183,9 +196,9 @@ onUnmounted(() => {
               :to="item.href"
               :class="[
                 'text-[0.8125rem] font-medium tracking-[0.02em] no-underline transition-colors',
-                solid && !open
-                  ? 'text-muted hover:text-foreground'
-                  : 'text-foreground-light/70 hover:text-foreground-light',
+                onDark
+                  ? 'text-foreground-light/70 hover:text-foreground-light'
+                  : 'text-muted hover:text-foreground',
               ]"
             >
               {{ item.label }}
@@ -195,7 +208,7 @@ onUnmounted(() => {
           <button
             type="button"
             class="inline-flex h-10 w-10 items-center justify-center rounded-full border lg:hidden"
-            :class="solid && !open ? 'border-border text-foreground' : 'border-foreground-light/35 text-foreground-light'"
+            :class="onDark ? 'border-foreground-light/35 text-foreground-light' : 'border-border text-foreground'"
             :aria-expanded="open"
             aria-controls="mobile-menu"
             :aria-label="open ? 'Close menu' : 'Open menu'"
@@ -206,21 +219,21 @@ onUnmounted(() => {
               <span
                 :class="[
                   'absolute left-0 block h-px w-4 transition-transform duration-200',
-                  solid && !open ? 'bg-foreground' : 'bg-foreground-light',
+                  onDark ? 'bg-foreground-light' : 'bg-foreground',
                   open ? 'top-1.5 rotate-45' : 'top-0',
                 ]"
               />
               <span
                 :class="[
                   'absolute left-0 top-1.5 block h-px w-4 transition-opacity duration-200',
-                  solid && !open ? 'bg-foreground' : 'bg-foreground-light',
+                  onDark ? 'bg-foreground-light' : 'bg-foreground',
                   open ? 'opacity-0' : 'opacity-100',
                 ]"
               />
               <span
                 :class="[
                   'absolute left-0 block h-px w-4 transition-transform duration-200',
-                  solid && !open ? 'bg-foreground' : 'bg-foreground-light',
+                  onDark ? 'bg-foreground-light' : 'bg-foreground',
                   open ? 'top-1.5 -rotate-45' : 'top-3',
                 ]"
               />
@@ -250,7 +263,7 @@ onUnmounted(() => {
             v-else
             :class="[
               'font-display text-xl font-extrabold tracking-[-0.045em] md:text-2xl',
-              solid && !open ? 'text-foreground' : 'text-foreground-light',
+              onDark ? 'text-foreground-light' : 'text-foreground',
             ]"
           >
             {{ brand }}
@@ -262,7 +275,7 @@ onUnmounted(() => {
           :class="open && 'pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100'"
         >
           <UiButton
-            :variant="solid && !open ? 'primary' : 'light'"
+            :variant="onDark ? 'light' : 'primary'"
             size="sm"
             @click="onReserve"
           >

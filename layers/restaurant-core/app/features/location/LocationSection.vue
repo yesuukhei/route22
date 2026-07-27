@@ -8,13 +8,11 @@ const props = defineProps<{
   restaurant: RestaurantConfig
   image: string
   imageAlt: string
-  verificationNote: string
+  verificationNote?: string
 }>()
 
 const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone))
-const facebook = computed(() =>
-  props.restaurant.social.find((item) => item.label.toLowerCase() === 'facebook'),
-)
+const socialLinks = computed(() => props.restaurant.social || [])
 
 /** First line of address for giant type. */
 const streetLine = computed(() => {
@@ -40,7 +38,12 @@ const streetLine = computed(() => {
       <p class="mt-6 max-w-[32rem] text-base leading-[1.7] text-muted md:text-lg">
         {{ description }}
       </p>
-      <p class="mt-3 max-w-[28rem] text-xs leading-relaxed text-muted/65">{{ verificationNote }}</p>
+      <p
+        v-if="verificationNote"
+        class="mt-3 max-w-[28rem] text-xs leading-relaxed text-muted/65"
+      >
+        {{ verificationNote }}
+      </p>
 
       <div class="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
         <dl class="grid gap-8 lg:col-span-5">
@@ -90,16 +93,12 @@ const streetLine = computed(() => {
               Directions
             </UiButton>
           </div>
-          <div v-if="facebook" class="pt-2">
-            <a
-              :href="facebook.href"
-              class="text-sm font-medium text-muted no-underline underline-offset-4 hover:text-foreground hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Facebook
-            </a>
-          </div>
+          <SiteSocialLinks
+            v-if="socialLinks.length"
+            class="pt-2"
+            tone="muted"
+            :links="socialLinks"
+          />
         </dl>
 
         <div class="lg:col-span-6 lg:col-start-7">

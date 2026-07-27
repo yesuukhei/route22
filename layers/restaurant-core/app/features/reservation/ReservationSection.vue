@@ -224,6 +224,12 @@ async function submit() {
               :options="guestOptions"
               :error="errors.guests"
             />
+            <p
+              v-if="Number(form.guests) >= 6"
+              class="m-0 lg:col-span-3 text-sm leading-relaxed text-muted"
+            >
+              Parties of 6 or more — calling often gets a faster confirmation.
+            </p>
           </div>
 
           <div v-else-if="step === 2" class="grid gap-4">

@@ -1,28 +1,36 @@
-/* Route 22 — Modern European dining */
+/* Route 22 — warm loft dining (brick / light / flowers) */
 @theme {
-  --color-background: #121211;
-  --color-surface: #f2f0eb;
-  --color-surface-soft: #f8f7f4;
-  /* Logo green sampled from /logo.jpg */
+  --color-background: #141210;
+  --color-surface: #f3efe8;
+  --color-surface-soft: #f8f4ee;
+  /* Logo green sampled from /logo.jpg — pairs with teal seating */
   --color-primary: #446b62;
-  --color-secondary: #121211;
+  --color-secondary: #141210;
   --color-accent: #5a8579;
-  --color-foreground: #161615;
-  --color-foreground-light: #f2f0eb;
-  --color-muted: #6d6962;
-  --color-border: #d5d1c8;
+  --color-foreground: #1a1714;
+  --color-foreground-light: #f3efe8;
+  --color-muted: #6f6a60;
+  --color-border: #d8d0c4;
   --color-error: #8b3f35;
   --color-success: #4d5a4f;
 
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --radius-sm: 1rem;
-  --radius-md: 1.25rem;
-  --radius-lg: 1.5rem;
-  --radius-xl: 1.75rem;
-  --radius-2xl: 2rem;
-  --radius-3xl: 2.5rem;
+  /* Slightly tighter than spa-pill defaults */
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
 
   --spacing-header: 4.3rem;
+}
+
+/* Quiet paper grain on light surfaces — atmosphere, not ornament */
+body {
+  background-image:
+    radial-gradient(rgba(26, 23, 20, 0.035) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
 }

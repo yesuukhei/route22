@@ -89,12 +89,6 @@ function priceLabel(item: MenuItem) {
             <p v-if="item.description" class="mt-2 text-base leading-[1.65] text-muted">
               {{ item.description }}
             </p>
-            <p
-              v-if="item.placeholder"
-              class="mt-3 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted/70"
-            >
-              To confirm
-            </p>
           </li>
         </motion.ul>
         <motion.p

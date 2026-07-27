@@ -5,10 +5,10 @@ import { menusContent } from '../../content/menus'
 useSeoMeta({
   title: 'Menus | Route 22 Restaurant & Wine Lounge',
   description:
-    'Dinner à la carte and weekend brunch at Route 22 on Tourist Street, Ulaanbaatar. Ask about catering for gatherings.',
+    'Dinner à la carte, brunch, and lunch at Route 22 on Tourist Street, Ulaanbaatar — guest-favorite plates and a 150+ wine list. Ask about catering.',
   ogTitle: 'Menus | Route 22',
   ogDescription:
-    'Dinner à la carte, brunch, and catering inquiries at Route 22.',
+    'Dinner, brunch, lunch, and catering inquiries at Route 22.',
 })
 
 definePageMeta({

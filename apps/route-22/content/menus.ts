@@ -52,21 +52,21 @@ const img = {
 export const menusContent = {
   title: 'Menus',
   description:
-    'Dinner à la carte, weekend brunch, and lunch sets — pick the meal that fits your day.',
+    'Dinner à la carte, weekend brunch, and lunch sets — dishes guests name most often.',
   placeholderNote:
-    'Photos from Route 22 public posts. Dish names and prices — confirm with the restaurant.',
+    'Guest favorites from public reviews and menu photos. Ask the team for today’s menu and pricing.',
 
   /** Homepage: three photo paths into the full menus. */
   teaser: {
     title: 'On the table.',
-    description: 'Dinner. Brunch. Lunch.',
+    description: 'Guest favorites from dinner, brunch, and lunch.',
     ctaLabel: 'All menus',
     ctaHref: '/menu',
     cards: [
       {
         id: 'dinner',
         label: 'Dinner',
-        caption: 'À la carte plates',
+        caption: 'Duck, lamb, pasta, wine',
         href: '/menu?board=dinner',
         image: img.dinner[0]!.src,
         imageAlt: img.dinner[0]!.alt,
@@ -94,29 +94,30 @@ export const menusContent = {
     {
       id: 'dinner',
       label: 'Dinner',
-      description: 'À la carte — European-fusion plates and wine for the evening.',
+      description:
+        'European-fusion plates and wine — the dishes travelers mention most.',
       images: [...img.dinner],
       signatures: [
         {
+          id: 'sig-tagliatelle',
+          name: 'Tagliatelle mushroom pasta',
+          description: 'Named often across guest reviews.',
+          image: img.dinner[0]!.src,
+          imageAlt: img.dinner[0]!.alt,
+        },
+        {
           id: 'sig-seafood',
           name: 'Seafood pesto pasta',
-          description: 'Salmon, shrimp, mussels.',
+          description: 'Salmon, shrimp, mussels — shown on public menu photos.',
           image: img.dinner[1]!.src,
           imageAlt: img.dinner[1]!.alt,
         },
         {
-          id: 'sig-tomato',
-          name: 'Tomato herb pasta',
-          description: 'Roasted tomatoes, sauce on the side.',
+          id: 'sig-salmon',
+          name: 'Grilled salmon',
+          description: 'A frequent traveler pick.',
           image: img.dinner[2]!.src,
           imageAlt: img.dinner[2]!.alt,
-        },
-        {
-          id: 'sig-table',
-          name: 'Table for two',
-          description: 'Pasta, wine, and the evening pace.',
-          image: img.dinner[0]!.src,
-          imageAlt: img.dinner[0]!.alt,
         },
       ],
       categories: [
@@ -127,21 +128,21 @@ export const menusContent = {
             {
               id: 's1',
               name: 'Ginger soup',
-              description: 'Hot, ginger-forward starter (traveler mention).',
+              description: 'Hot and ginger-forward — a repeated guest favorite.',
               category: 'starters',
               placeholder: true,
             },
             {
               id: 's2',
               name: 'Pumpkin soup',
-              description: 'Smooth and creamy (traveler mention).',
+              description: 'Mentioned in traveler notes.',
               category: 'starters',
               placeholder: true,
             },
             {
               id: 's3',
-              name: 'Charcuterie cup',
-              description: 'Often paired with wine tastings (photo / event mention).',
+              name: 'Charcuterie',
+              description: 'Share plate noted with wine service.',
               category: 'starters',
               placeholder: true,
             },
@@ -153,36 +154,43 @@ export const menusContent = {
           items: [
             {
               id: 'm1',
-              name: 'Seafood pesto pasta',
-              description: 'Salmon, shrimp, and mussels over pesto pasta (from menu photos).',
+              name: 'Tagliatelle mushroom pasta',
+              description: 'One of the most-named pastas in guest reviews.',
               category: 'mains',
               placeholder: true,
             },
             {
               id: 'm2',
-              name: 'Tomato herb pasta',
-              description: 'Long pasta with roasted cherry tomatoes — sauce on the side.',
+              name: 'Duck breast',
+              description: 'Repeated dinner recommendation.',
               category: 'mains',
               placeholder: true,
             },
             {
               id: 'm3',
-              name: 'Grilled salmon',
-              description: 'With vegetables (traveler mention).',
+              name: 'Lamb chops',
+              description: 'Another dish guests call out by name.',
               category: 'mains',
               placeholder: true,
             },
             {
               id: 'm4',
-              name: 'Teriyaki chicken',
-              description: 'Over wild rice with mushrooms, pumpkin, and tomato.',
+              name: 'Grilled salmon',
+              description: 'Often paired with vegetables in reviews.',
               category: 'mains',
               placeholder: true,
             },
             {
               id: 'm5',
-              name: 'Margherita pizza',
-              description: 'Named in traveler reviews.',
+              name: 'Seafood pesto pasta',
+              description: 'Salmon, shrimp, and mussels — from menu photos.',
+              category: 'mains',
+              placeholder: true,
+            },
+            {
+              id: 'm6',
+              name: 'Teriyaki chicken',
+              description: 'Shown with wild rice and vegetables on menu photos.',
               category: 'mains',
               placeholder: true,
             },
@@ -195,14 +203,14 @@ export const menusContent = {
             {
               id: 'sd1',
               name: 'Superfood salad',
-              description: 'Popular mention on Tripadvisor.',
+              description: 'Named on Tripadvisor guest notes.',
               category: 'salads-dessert',
               placeholder: true,
             },
             {
               id: 'sd2',
               name: 'Layered green tea cake',
-              description: 'With strawberries, blueberries, and pomegranate.',
+              description: 'House dessert guests mention — berries in reviews.',
               category: 'salads-dessert',
               placeholder: true,
             },
@@ -214,8 +222,9 @@ export const menusContent = {
           items: [
             {
               id: 'w1',
-              name: 'Wine list',
-              description: 'Over 150 selections with an in-house wine expert (brand copy).',
+              name: 'Wine list — 150+ labels',
+              description:
+                'France, Italy, Spain, Germany, and the United States. Ask the wine team for a pour.',
               category: 'wine',
               placeholder: true,
             },
@@ -233,8 +242,8 @@ export const menusContent = {
     {
       id: 'brunch',
       label: 'Brunch',
-      description: 'Weekend daytime plates — leisurely, coffee-friendly, terrace when in season.',
-      note: 'Brunch hours vary by season — confirm when you reserve.',
+      description: 'Weekend daytime plates — coffee, eggs, and terrace when in season.',
+      note: 'Brunch hours vary — confirm when you reserve.',
       images: [...img.brunch],
       signatures: [
         {
@@ -247,14 +256,14 @@ export const menusContent = {
         {
           id: 'sig-sweet',
           name: 'Pancakes & bowls',
-          description: 'Sweet side of the weekend.',
+          description: 'From weekend brunch photos.',
           image: img.brunch[1]!.src,
           imageAlt: img.brunch[1]!.alt,
         },
         {
           id: 'sig-burger',
           name: 'Breakfast burger',
-          description: 'Egg, bacon, wedges.',
+          description: 'Egg, bacon, wedges — from menu photos.',
           image: img.brunch[2]!.src,
           imageAlt: img.brunch[2]!.alt,
         },
@@ -267,28 +276,28 @@ export const menusContent = {
             {
               id: 'b1',
               name: 'Full breakfast plate',
-              description: 'Eggs, bacon, sausage, and potatoes (from brunch photos).',
+              description: 'Eggs, bacon, sausage, and potatoes — from brunch photos.',
               category: 'brunch-plates',
               placeholder: true,
             },
             {
               id: 'b2',
               name: 'Breakfast burger',
-              description: 'Egg, bacon, cheese, and wedges on a sesame bun.',
+              description: 'Egg, bacon, and wedges on a sesame bun.',
               category: 'brunch-plates',
               placeholder: true,
             },
             {
               id: 'b3',
               name: 'Pancake stack',
-              description: 'With berries, cream, and syrup.',
+              description: 'Berries, cream, and syrup — from brunch photos.',
               category: 'brunch-plates',
               placeholder: true,
             },
             {
               id: 'b4',
               name: 'Avocado toast',
-              description: 'Seeded toast with egg or bacon toppings.',
+              description: 'Seeded toast with egg or bacon — from brunch photos.',
               category: 'brunch-plates',
               placeholder: true,
             },
@@ -302,40 +311,20 @@ export const menusContent = {
           ],
         },
         {
-          id: 'brunch-sides',
-          label: 'Sides & sweets',
-          items: [
-            {
-              id: 'bs1',
-              name: 'Bread basket',
-              description: 'Rolls, croissant, and toast.',
-              category: 'brunch-sides',
-              placeholder: true,
-            },
-            {
-              id: 'bs2',
-              name: 'Garden salad',
-              description: 'Fresh greens with seasonal toppings.',
-              category: 'brunch-sides',
-              placeholder: true,
-            },
-          ],
-        },
-        {
           id: 'brunch-drinks',
           label: 'Drinks',
           items: [
             {
               id: 'bd1',
               name: 'Coffee & latte',
-              description: 'Espresso drinks from the brunch service.',
+              description: 'Espresso drinks with brunch service.',
               category: 'brunch-drinks',
               placeholder: true,
             },
             {
               id: 'bd2',
               name: 'Fresh juice / smoothie',
-              description: 'Daytime cold drinks.',
+              description: 'Daytime cold drinks from brunch photos.',
               category: 'brunch-drinks',
               placeholder: true,
             },
@@ -354,27 +343,27 @@ export const menusContent = {
       id: 'lunch',
       label: 'Lunch',
       description: 'Set lunches — main, sides, and drink. Faster daytime dining.',
-      note: 'Lunch specials change — confirm today’s sets when you visit or call.',
+      note: 'Sets change — confirm today’s options when you visit or call.',
       images: [...img.lunch],
       signatures: [
         {
           id: 'sig-roast',
           name: 'Roast plate set',
-          description: 'Main, rice, salad, bread.',
+          description: 'Main, rice, salad, bread — from lunch photos.',
           image: img.lunch[0]!.src,
           imageAlt: img.lunch[0]!.alt,
         },
         {
           id: 'sig-stew',
           name: 'Beef stew set',
-          description: 'With soup and soft drink.',
+          description: 'With soup and soft drink — from lunch photos.',
           image: img.lunch[1]!.src,
           imageAlt: img.lunch[1]!.alt,
         },
         {
           id: 'sig-fish',
           name: 'Grilled fish set',
-          description: 'Fried rice, salad, cola.',
+          description: 'Fried rice, salad, drink — from lunch photos.',
           image: img.lunch[2]!.src,
           imageAlt: img.lunch[2]!.alt,
         },
@@ -394,14 +383,14 @@ export const menusContent = {
             {
               id: 'l2',
               name: 'Beef stew set',
-              description: 'Beef in gravy over mash, with soup, bread, and soft drink.',
+              description: 'Beef stew with soup, bread, and soft drink.',
               category: 'lunch-sets',
               placeholder: true,
             },
             {
               id: 'l3',
               name: 'Grilled fish set',
-              description: 'White fish with fried rice, salad, bread, and cola.',
+              description: 'White fish with fried rice, salad, and drink.',
               category: 'lunch-sets',
               placeholder: true,
             },

@@ -4,8 +4,6 @@ import { menusContent } from '../../content/menus'
 
 const { restaurant } = useRestaurant()
 
-useRestaurantSeo()
-
 definePageMeta({
   layout: 'default',
 })
@@ -18,10 +16,8 @@ definePageMeta({
     <StackedPaths v-bind="homeContent.paths" />
     <EventsSection v-bind="homeContent.events" />
     <MenuTeaser v-bind="menusContent.teaser" />
+    <QuoteSection v-bind="homeContent.quote" />
     <ReservationSection v-bind="homeContent.reservation" />
-    <LocationSection
-      v-bind="homeContent.visit"
-      :restaurant="restaurant"
-    />
+    <LocationSection v-bind="homeContent.visit" :restaurant="restaurant" />
   </div>
 </template>

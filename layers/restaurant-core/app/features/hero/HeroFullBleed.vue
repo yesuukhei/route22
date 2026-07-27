@@ -1,4 +1,9 @@
 <script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useGsap } from '../../composables/useGsap'
+import { useHeroPinHeader } from '../../composables/useHeroPinHeader'
+import { useReservationPrefill } from '../../composables/useReservationPrefill'
+import { useRestaurant } from '../../composables/useRestaurant'
 import { SCRUB } from '../../utils/scroll-motion'
 
 const props = defineProps<{
@@ -6,6 +11,8 @@ const props = defineProps<{
   brand?: string
   headline: string
   body?: string
+  /** Small supporting line under the brand (e.g. since-year tagline). */
+  tagline?: string
   image: string
   imageAlt: string
   primaryLabel: string
@@ -19,6 +26,7 @@ const { gsap } = useGsap()
 const { setHideAmount, reset: resetHeaderHide } = useHeroPinHeader()
 
 const brandName = computed(() => props.brand || restaurant.value.name)
+const socialLinks = computed(() => restaurant.value.social || [])
 
 const sectionRef = ref<HTMLElement | null>(null)
 const frameRef = ref<HTMLElement | null>(null)
@@ -26,6 +34,7 @@ const imageRef = ref<HTMLImageElement | null>(null)
 const overlayRef = ref<HTMLElement | null>(null)
 const contentRef = ref<HTMLElement | null>(null)
 const brandRef = ref<HTMLElement | null>(null)
+const taglineRef = ref<HTMLElement | null>(null)
 const titleRef = ref<HTMLElement | null>(null)
 const bodyRef = ref<HTMLElement | null>(null)
 const ctaRef = ref<HTMLElement | null>(null)
@@ -40,12 +49,14 @@ onMounted(() => {
   const overlay = overlayRef.value
   const content = contentRef.value
   const brand = brandRef.value
+  const tagline = taglineRef.value
   const title = titleRef.value
   const body = bodyRef.value
   const cta = ctaRef.value
 
-  if (!section || !frame || !image || !overlay || !content || !brand || !title || !cta)
+  if (!section || !frame || !image || !overlay || !content || !brand || !title || !cta) {
     return
+  }
 
   ctx = gsap.context(() => {
     const mm = gsap.matchMedia()
@@ -72,7 +83,7 @@ onMounted(() => {
             scrub: SCRUB.pin,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onUpdate: (self) => {
+            onUpdate: (self: { progress: number; isActive: boolean }) => {
               contentInteractive.value = self.progress < 0.38
 
               if (!self.isActive) {
@@ -95,6 +106,7 @@ onMounted(() => {
           .to(title, { autoAlpha: 0 }, 0.14)
           .to(cta, { autoAlpha: 0 }, 0.22)
 
+        if (tagline) tl.to(tagline, { autoAlpha: 0 }, 0.1)
         if (body) tl.to(body, { autoAlpha: 0 }, 0.1)
 
         return () => {
@@ -147,7 +159,7 @@ onUnmounted(() => {
 
         <div
           ref="contentRef"
-          class="relative z-10 mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-end px-5 pb-16 pt-header text-center text-foreground-light will-change-transform md:justify-center md:pb-24 md:pt-24"
+          class="relative z-10 mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-end px-5 pb-24 pt-header text-center text-foreground-light will-change-transform md:justify-center md:pb-28 md:pt-24"
           :class="contentInteractive ? 'pointer-events-auto' : 'pointer-events-none'"
         >
           <!-- Brand is the hero signal; headline stays secondary. -->
@@ -187,7 +199,22 @@ onUnmounted(() => {
               {{ secondaryLabel }}
             </NuxtLink>
           </div>
+
+          <SiteSocialLinks
+            v-if="socialLinks.length"
+            class="mt-8"
+            tone="light"
+            :links="socialLinks"
+          />
         </div>
+
+        <p
+          v-if="tagline"
+          ref="taglineRef"
+          class="pointer-events-none absolute inset-x-0 bottom-5 z-10 mx-auto max-w-[34ch] px-5 text-center text-sm font-medium tracking-[0.04em] text-foreground-light/65 md:bottom-7 md:text-base"
+        >
+          {{ tagline }}
+        </p>
       </div>
     </div>
   </section>
