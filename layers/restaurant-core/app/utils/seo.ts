@@ -44,25 +44,31 @@ export function useRestaurantSeo(overrides?: {
   description?: string
 }) {
   const { restaurant } = useRestaurant()
+  const { t } = useI18n()
   const config = useRuntimeConfig()
   const route = useRoute()
   const siteUrl = ((config.public.siteUrl as string) || '').replace(/\/$/, '')
 
+  const seoTitle = computed(() => overrides?.title || t('seo.title'))
+  const seoDescription = computed(
+    () => overrides?.description || t('seo.description'),
+  )
+
   const canonical = computed(() => {
     if (!siteUrl) return ''
-    return route.path === '/' ? siteUrl : `${siteUrl}${route.path}`
+    return `${siteUrl}${route.path === '/' ? '' : route.path}`
   })
 
   useSeoMeta({
-    title: () => overrides?.title || restaurant.value.seo.title,
-    description: () => overrides?.description || restaurant.value.seo.description,
-    ogTitle: () => overrides?.title || restaurant.value.seo.title,
-    ogDescription: () => overrides?.description || restaurant.value.seo.description,
+    title: () => seoTitle.value,
+    description: () => seoDescription.value,
+    ogTitle: () => seoTitle.value,
+    ogDescription: () => seoDescription.value,
     ogType: 'website',
     ogImage: () => restaurant.value.seo.ogImage,
     twitterCard: 'summary_large_image',
-    twitterTitle: () => overrides?.title || restaurant.value.seo.title,
-    twitterDescription: () => overrides?.description || restaurant.value.seo.description,
+    twitterTitle: () => seoTitle.value,
+    twitterDescription: () => seoDescription.value,
   })
 
   useHead(() => ({
@@ -73,7 +79,10 @@ export function useRestaurantSeo(overrides?: {
       {
         type: 'application/ld+json',
         key: 'restaurant-jsonld',
-        innerHTML: JSON.stringify(buildRestaurantJsonLd(restaurant.value, siteUrl)),
+        innerHTML: JSON.stringify({
+          ...buildRestaurantJsonLd(restaurant.value, siteUrl),
+          description: seoDescription.value,
+        }),
       },
     ],
   }))

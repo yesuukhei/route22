@@ -11,6 +11,7 @@
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@nuxtjs/i18n": "^10.5.0",
     "@restaurant/core": "*",
     "@tailwindcss/vite": "^4.3.3",
     "nuxt": "^4.5.0",

@@ -22,10 +22,12 @@ export function useReservationPrefill() {
 
     const route = useRoute()
     const router = useRouter()
+    const localePath = useLocalePath()
+    const homePath = localePath('/')
 
-    // From other pages (e.g. /menu), land on home reservation.
-    if (route.path !== '/') {
-      void router.push({ path: '/', hash: '#reservation' })
+    // From other pages (e.g. /menu, /mn/menu), land on localized home reservation.
+    if (route.path !== homePath) {
+      void router.push({ path: homePath, hash: '#reservation' })
       return
     }
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NavItem, RestaurantConfig } from '../../types/restaurant'
+import { localizeHourLabel } from '../../utils/localize-hours'
 import { toTelHref } from '../../utils/phone'
 
 const props = defineProps<{
@@ -7,45 +8,54 @@ const props = defineProps<{
   nav: NavItem[]
 }>()
 
+const { t } = useI18n()
 const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone))
+const tagline = computed(() => t('brand.tagline'))
+const disclaimer = computed(() => t('brand.disclaimer'))
 </script>
 
 <template>
   <footer
-    class="bg-background text-foreground-light"
+    class="atmosphere-glow relative overflow-hidden bg-background text-foreground-light"
     itemscope
     itemtype="https://schema.org/Restaurant"
   >
+    <BrandWatermark22
+      class="absolute -right-6 bottom-0 z-0 translate-y-1/4 md:right-[8%]"
+      tone="dark"
+      size="footer"
+    />
     <meta itemprop="name" :content="restaurant.name">
-    <div class="mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 py-20 md:grid-cols-2 lg:grid-cols-4">
+    <div class="relative z-[1] mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 py-20 md:grid-cols-2 lg:grid-cols-4">
       <div>
         <p class="m-0 font-display text-4xl font-extrabold tracking-[-0.04em]">
           {{ restaurant.name }}
         </p>
+        <span class="mark-rule mark-rule-light" aria-hidden="true" />
         <p class="mt-4 max-w-[22rem] text-lg leading-[1.65] text-foreground-light/65">
-          {{ restaurant.tagline }}
+          {{ tagline }}
         </p>
       </div>
 
       <div>
         <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
-          Explore
+          {{ t('chrome.explore') }}
         </p>
-        <nav class="mt-4 grid gap-3" aria-label="Footer">
-          <a
+        <nav class="mt-4 grid gap-3" :aria-label="t('nav.footer')">
+          <NuxtLink
             v-for="item in nav"
             :key="item.href"
-            :href="item.href"
+            :to="item.href"
             class="text-foreground-light/75 no-underline hover:text-foreground-light"
           >
             {{ item.label }}
-          </a>
+          </NuxtLink>
         </nav>
       </div>
 
       <div>
         <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
-          Visit
+          {{ t('chrome.visit') }}
         </p>
         <ul class="mt-4 grid list-none gap-3 p-0 text-foreground-light/75">
           <li itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
@@ -78,7 +88,7 @@ const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone))
               target="_blank"
               rel="noopener noreferrer"
             >
-              Open in Maps
+              {{ t('chrome.openMaps') }}
             </a>
           </li>
         </ul>
@@ -86,27 +96,27 @@ const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone))
 
       <div>
         <p class="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
-          Hours
+          {{ t('chrome.hours') }}
         </p>
         <ul class="mt-4 grid list-none gap-3 p-0 text-foreground-light/75">
           <li
             v-for="item in restaurant.hours"
             :key="item.label"
           >
-            <span class="block text-foreground-light/90">{{ item.label }}</span>
+            <span class="block text-foreground-light/90">{{ localizeHourLabel(item.label, t) }}</span>
             <span class="text-foreground-light/60">{{ item.value }}</span>
             <span
               v-if="item.placeholder"
               class="mt-0.5 block text-xs text-foreground-light/40"
             >
-              Confirm before you visit
+              {{ t('chrome.confirmVisit') }}
             </span>
           </li>
         </ul>
 
         <template v-if="restaurant.social.length">
           <p class="mt-8 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-foreground-light/45">
-            Follow
+            {{ t('chrome.follow') }}
           </p>
           <SiteSocialLinks
             class="mt-3"
@@ -118,9 +128,9 @@ const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone))
       </div>
     </div>
 
-    <div class="mx-auto w-[min(100%-2rem,72rem)] border-t border-foreground-light/10 py-5">
+    <div class="relative z-[1] mx-auto w-[min(100%-2rem,72rem)] border-t border-[color:var(--brass-on-dark)] py-5">
       <p class="m-0 text-sm text-foreground-light/45">
-        {{ restaurant.disclaimer }}
+        {{ disclaimer }}
       </p>
     </div>
   </footer>

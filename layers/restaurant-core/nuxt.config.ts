@@ -34,6 +34,11 @@ export default defineNuxtConfig({
         provider: 'google',
         weights: [400, 500, 600, 700, 800],
       },
+      {
+        name: 'Instrument Serif',
+        provider: 'google',
+        weights: [400],
+      },
     ],
   },
 
@@ -48,7 +53,6 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#121211' },

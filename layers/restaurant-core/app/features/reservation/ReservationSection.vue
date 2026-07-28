@@ -8,6 +8,7 @@ defineProps<{
   description: string
 }>()
 
+const { t } = useI18n()
 const { restaurant } = useRestaurant()
 const { prefill } = useReservationPrefill()
 
@@ -41,19 +42,23 @@ const guestOptions = Array.from({ length: 12 }, (_, i) => ({
   value: i + 1,
 }))
 
-const seatingOptions: { id: SeatingPreference, label: string, hint: string }[] = [
-  { id: 'terrace', label: 'Terrace', hint: 'Open-air evenings' },
-  { id: 'indoor', label: 'Indoor', hint: 'Warm dining room' },
-  { id: 'no-preference', label: 'No preference', hint: 'We’ll suggest the best fit' },
-]
+const seatingOptions = computed(() => [
+  { id: 'terrace' as const, label: t('reservation.seatingTerrace'), hint: t('reservation.seatingTerraceHint') },
+  { id: 'indoor' as const, label: t('reservation.seatingIndoor'), hint: t('reservation.seatingIndoorHint') },
+  { id: 'no-preference' as const, label: t('reservation.seatingAny'), hint: t('reservation.seatingAnyHint') },
+])
 
-const occasionOptions = [
-  { label: 'No special occasion', value: 'none' },
-  { label: 'Date night', value: 'date-night' },
-  { label: 'Celebration', value: 'celebration' },
-  { label: 'Private gathering', value: 'private' },
-  { label: 'Other', value: 'other' },
-]
+const activeSeatingHint = computed(
+  () => seatingOptions.value.find((o) => o.id === form.seating)?.hint || '',
+)
+
+const occasionOptions = computed(() => [
+  { label: t('reservation.occasionNone'), value: 'none' },
+  { label: t('reservation.occasionDate'), value: 'date-night' },
+  { label: t('reservation.occasionCelebration'), value: 'celebration' },
+  { label: t('reservation.occasionPrivate'), value: 'private' },
+  { label: t('reservation.occasionOther'), value: 'other' },
+])
 
 const minDate = computed(() => {
   const d = new Date()
@@ -70,19 +75,27 @@ watch(
   { immediate: true, deep: true },
 )
 
+function translateErrors(raw: Record<string, string>) {
+  const out: Record<string, string> = {}
+  for (const [key, message] of Object.entries(raw)) {
+    out[key] = message.startsWith('reservation.errors.') ? t(message) : message
+  }
+  return out
+}
+
 function validateStep(current: number) {
   errors.value = {}
   if (current === 1) {
     const parsed = reservationSchema.pick({ date: true, time: true, guests: true }).safeParse(form)
     if (!parsed.success) {
-      errors.value = formatReservationErrors(parsed.error)
+      errors.value = translateErrors(formatReservationErrors(parsed.error))
       return false
     }
   }
   if (current === 2) {
     const parsed = reservationSchema.pick({ seating: true, occasion: true }).safeParse(form)
     if (!parsed.success) {
-      errors.value = formatReservationErrors(parsed.error)
+      errors.value = translateErrors(formatReservationErrors(parsed.error))
       return false
     }
   }
@@ -108,7 +121,7 @@ async function submit() {
   })
 
   if (!parsed.success) {
-    errors.value = formatReservationErrors(parsed.error)
+    errors.value = translateErrors(formatReservationErrors(parsed.error))
     step.value = 3
     return
   }
@@ -132,7 +145,7 @@ async function submit() {
   catch {
     result.value = {
       ok: false,
-      message: 'Something went wrong sending your request. Please call us or try again.',
+      message: t('reservation.errorGeneric'),
     }
   }
   finally {
@@ -142,12 +155,14 @@ async function submit() {
 </script>
 
 <template>
-  <section id="reservation" class="bg-background py-section">
-    <div class="mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
+  <section id="reservation" class="relative isolate overflow-hidden bg-background py-section">
+    <CursorSpotlight />
+    <div class="relative z-[1] mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
       <div class="lg:col-span-5">
         <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-foreground-light/45">
-          Reserve
+          {{ t('reservation.eyebrow') }}
         </p>
+        <span class="mark-rule mark-rule-light" aria-hidden="true" />
         <h2 class="mt-5 max-w-[9ch] font-display text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.055em] text-foreground-light text-balance">
           {{ title }}
         </h2>
@@ -155,24 +170,31 @@ async function submit() {
           {{ description }}
         </p>
         <p class="mt-4 max-w-[26rem] text-sm leading-[1.65] text-foreground-light/40">
-          Request only — {{ restaurant.name }} confirms. Nothing is booked instantly.
+          {{ t('reservation.requestOnly', { name: restaurant.name }) }}
         </p>
 
         <div v-if="phoneHref" class="mt-10">
           <UiButton variant="light" size="lg" :href="phoneHref">
-            Call {{ phoneDisplay }}
+            {{ t('chrome.call', { phone: phoneDisplay }) }}
           </UiButton>
           <p class="mt-3 m-0 text-sm text-foreground-light/40">
-            Fastest for same-day.
+            {{ t('reservation.fastestSameDay') }}
           </p>
         </div>
       </div>
 
-      <div class="rounded-3xl bg-surface p-7 lg:col-span-7 lg:p-10">
-        <div v-if="result?.ok" role="status">
-          <h3 class="m-0 font-display text-3xl font-bold tracking-[-0.03em]">Request received</h3>
+      <div class="relative overflow-hidden rounded-3xl bg-surface p-7 lg:col-span-7 lg:p-10">
+        <BrandWatermark22
+          v-if="result?.ok"
+          class="absolute -right-4 top-1/2 -translate-y-1/2"
+          tone="light"
+          size="panel"
+        />
+
+        <div v-if="result?.ok" class="relative z-[1]" role="status">
+          <h3 class="m-0 font-display text-3xl font-bold tracking-[-0.03em]">{{ t('reservation.received') }}</h3>
           <p class="my-[0.85rem] mb-5 leading-[1.65] text-muted">
-            Thanks — {{ restaurant.name }} will confirm availability. For a faster reply, call
+            {{ t('reservation.thanks', { name: restaurant.name }) }}
             <a
               v-if="phoneHref"
               :href="phoneHref"
@@ -185,72 +207,104 @@ async function submit() {
               variant="primary"
               :href="phoneHref"
             >
-              Call now
+              {{ t('reservation.callNow') }}
             </UiButton>
-            <UiButton variant="ghost" @click="result = null">Send another request</UiButton>
+            <UiButton variant="ghost" @click="result = null">{{ t('reservation.sendAnother') }}</UiButton>
           </div>
         </div>
 
-        <form v-else @submit.prevent="submit">
-          <div class="mb-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted" aria-label="Reservation steps">
-            <span :class="{ 'text-secondary': step === 1 }">01 Details</span>
-            <span :class="{ 'text-secondary': step === 2 }">02 Seating</span>
-            <span :class="{ 'text-secondary': step === 3 }">03 Contact</span>
+        <form v-else class="relative z-[1]" @submit.prevent="submit">
+          <div
+            class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
+            :aria-label="t('reservation.steps')"
+          >
+            <span :class="step === 1 ? 'text-foreground' : 'text-muted'">{{ t('reservation.stepDetails') }}</span>
+            <RouteLine :active="step >= 2" />
+            <span :class="step === 2 ? 'text-foreground' : 'text-muted'">{{ t('reservation.stepSeating') }}</span>
+            <RouteLine :active="step >= 3" />
+            <span :class="step === 3 ? 'text-foreground' : 'text-muted'">{{ t('reservation.stepContact') }}</span>
           </div>
 
-          <div v-if="step === 1" class="grid gap-4 lg:grid-cols-3">
-            <UiInput
+          <div v-if="step === 1" class="grid gap-4 lg:grid-cols-12">
+            <UiDatePicker
               id="date"
               v-model="form.date"
-              label="Date"
-              type="date"
+              class="lg:col-span-7"
+              :label="t('reservation.date')"
               required
               :min="minDate"
               :error="errors.date"
             />
-            <UiSelect
-              id="time"
-              v-model="form.time"
-              label="Time"
-              required
-              :options="timeOptions"
-              :error="errors.time"
-            />
-            <UiSelect
-              id="guests"
-              v-model="form.guests"
-              label="Guests"
-              required
-              :options="guestOptions"
-              :error="errors.guests"
-            />
+            <div class="grid gap-4 content-start lg:col-span-5">
+              <UiSelect
+                id="time"
+                v-model="form.time"
+                :label="t('reservation.time')"
+                required
+                :options="timeOptions"
+                :error="errors.time"
+              />
+              <UiSelect
+                id="guests"
+                v-model="form.guests"
+                :label="t('reservation.guests')"
+                required
+                :options="guestOptions"
+                :error="errors.guests"
+              />
+            </div>
             <p
               v-if="Number(form.guests) >= 6"
-              class="m-0 lg:col-span-3 text-sm leading-relaxed text-muted"
+              class="m-0 lg:col-span-12 text-sm leading-relaxed text-muted"
             >
-              Parties of 6 or more — calling often gets a faster confirmation.
+              {{ t('reservation.partyHint') }}
             </p>
           </div>
 
-          <div v-else-if="step === 2" class="grid gap-4">
+          <div v-else-if="step === 2" class="grid gap-6">
             <fieldset class="m-0 grid gap-3 border-0 p-0">
-              <legend class="mb-2 text-[0.8125rem] font-semibold">Where would you like to sit?</legend>
-              <label
-                v-for="option in seatingOptions"
-                :key="option.id"
-                :class="['grid min-h-14 cursor-pointer grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 rounded-2xl border border-border px-5 py-4', form.seating === option.id && 'border-primary bg-primary/5']"
+              <legend class="mb-1 text-sm font-semibold text-foreground">
+                {{ t('reservation.seatingLegend') }}
+              </legend>
+
+              <div
+                class="grid grid-cols-1 gap-2 sm:grid-cols-3"
+                role="radiogroup"
+                :aria-label="t('reservation.seatingLegend')"
               >
-                <input v-model="form.seating" type="radio" name="seating" :value="option.id">
-                <span class="text-[0.9375rem] font-semibold">{{ option.label }}</span>
-                <span class="col-start-2 text-[0.8125rem] text-muted">{{ option.hint }}</span>
-              </label>
-              <p v-if="errors.seating" class="m-0 text-[0.8125rem] text-error" role="alert">{{ errors.seating }}</p>
+                <label
+                  v-for="option in seatingOptions"
+                  :key="option.id"
+                  class="relative cursor-pointer"
+                >
+                  <input
+                    v-model="form.seating"
+                    class="peer sr-only"
+                    type="radio"
+                    name="seating"
+                    :value="option.id"
+                  >
+                  <span
+                    class="flex min-h-11 items-center justify-center rounded-full border border-border bg-surface-soft px-4 py-2.5 text-center text-sm font-semibold text-foreground transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-foreground-light"
+                  >
+                    {{ option.label }}
+                  </span>
+                </label>
+              </div>
+
+              <p
+                v-if="activeSeatingHint"
+                class="m-0 text-sm leading-relaxed text-muted"
+              >
+                {{ activeSeatingHint }}
+              </p>
+              <p v-if="errors.seating" class="m-0 text-xs text-error" role="alert">{{ errors.seating }}</p>
             </fieldset>
 
             <UiSelect
               id="occasion"
               v-model="form.occasion"
-              label="Occasion"
+              :label="t('reservation.occasion')"
               :options="occasionOptions"
               :error="errors.occasion"
             />
@@ -260,7 +314,7 @@ async function submit() {
             <UiInput
               id="name"
               v-model="form.name"
-              label="Name"
+              :label="t('reservation.name')"
               required
               autocomplete="name"
               :error="errors.name"
@@ -268,7 +322,7 @@ async function submit() {
             <UiInput
               id="phone"
               v-model="form.phone"
-              label="Phone"
+              :label="t('reservation.phone')"
               type="tel"
               required
               autocomplete="tel"
@@ -277,7 +331,7 @@ async function submit() {
             <UiInput
               id="email"
               v-model="form.email"
-              label="Email (optional)"
+              :label="t('reservation.email')"
               type="email"
               autocomplete="email"
               :error="errors.email"
@@ -285,14 +339,14 @@ async function submit() {
             <UiTextarea
               id="notes"
               v-model="form.notes"
-              label="Notes (optional)"
-              placeholder="Allergies, timing, celebration details…"
+              :label="t('reservation.notes')"
+              :placeholder="t('reservation.notesPlaceholder')"
               :error="errors.notes"
             />
             <label class="flex gap-3 text-sm leading-6 text-foreground">
               <input v-model="form.consent" class="mt-[0.2rem] size-[1.1rem]" type="checkbox">
               <span>
-                I understand this is a reservation request and the restaurant will confirm availability.
+                {{ t('reservation.consent') }}
               </span>
             </label>
             <p v-if="errors.consent" class="m-0 text-[0.8125rem] text-error" role="alert">{{ errors.consent }}</p>
@@ -308,7 +362,7 @@ async function submit() {
               :disabled="submitting"
               @click="prevStep"
             >
-              Back
+              {{ t('reservation.back') }}
             </UiButton>
             <UiButton
               v-if="step < 3"
@@ -316,7 +370,7 @@ async function submit() {
               variant="primary"
               @click="nextStep"
             >
-              Continue
+              {{ t('reservation.continue') }}
             </UiButton>
             <UiButton
               v-else
@@ -324,7 +378,7 @@ async function submit() {
               variant="primary"
               :disabled="submitting"
             >
-              {{ submitting ? 'Sending…' : 'Send Reservation Request' }}
+              {{ submitting ? t('reservation.sending') : t('reservation.submit') }}
             </UiButton>
           </div>
         </form>
@@ -332,4 +386,3 @@ async function submit() {
     </div>
   </section>
 </template>
-

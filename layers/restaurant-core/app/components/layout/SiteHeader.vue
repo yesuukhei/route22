@@ -12,7 +12,10 @@ const props = defineProps<{
   reserveHref?: string
 }>()
 
+const { t } = useI18n()
 const route = useRoute()
+const localePath = useLocalePath()
+const getRouteBaseName = useRouteBaseName()
 const { goToReservation } = useReservationPrefill()
 const { hideAmount, goToTop, reset: resetHeaderHide } = useHeroPinHeader()
 
@@ -26,8 +29,8 @@ const TOP_REVEAL = 48
 const DELTA = 8
 
 /** Transparent-over-hero on home; dark theater chrome on /menu. */
-const isHome = computed(() => route.path === '/')
-const isMenu = computed(() => route.path === '/menu')
+const isHome = computed(() => getRouteBaseName(route) === 'index')
+const isMenu = computed(() => getRouteBaseName(route) === 'menu')
 
 /**
  * Header surface tone:
@@ -88,6 +91,8 @@ const primaryNav = computed(() =>
   ),
 )
 
+const homePath = computed(() => localePath('/'))
+
 function onScroll() {
   const y = window.scrollY
   scrolled.value = y > 24
@@ -130,9 +135,9 @@ function onReserve() {
 
 function onLogoClick(event: MouseEvent) {
   closeMenu()
-  if (route.path !== '/') {
+  if (!isHome.value) {
     event.preventDefault()
-    void navigateTo('/')
+    void navigateTo(homePath.value)
     return
   }
   goToTop(event)
@@ -186,10 +191,10 @@ onUnmounted(() => {
         chrome === 'transparent' && 'border-transparent bg-transparent text-foreground-light',
       ]"
     >
-      <!-- Centered logo: nav left · mark center · Reserve right -->
+      <!-- Centered logo: nav left · mark center · Reserve + lang right -->
       <div class="mx-auto grid h-full w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 md:px-6">
         <div class="flex min-w-0 items-center justify-start">
-          <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <nav class="hidden items-center gap-6 lg:flex" :aria-label="t('nav.primary')">
             <NuxtLink
               v-for="item in primaryNav"
               :key="item.href"
@@ -211,10 +216,10 @@ onUnmounted(() => {
             :class="onDark ? 'border-foreground-light/35 text-foreground-light' : 'border-border text-foreground'"
             :aria-expanded="open"
             aria-controls="mobile-menu"
-            :aria-label="open ? 'Close menu' : 'Open menu'"
+            :aria-label="open ? t('nav.closeMenu') : t('nav.openMenu')"
             @click="open = !open"
           >
-            <span class="sr-only">{{ open ? 'Close menu' : 'Open menu' }}</span>
+            <span class="sr-only">{{ open ? t('nav.closeMenu') : t('nav.openMenu') }}</span>
             <span class="relative block h-3 w-4" aria-hidden="true">
               <span
                 :class="[
@@ -241,8 +246,8 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <a
-          href="/"
+        <NuxtLink
+          :to="homePath"
           class="flex items-center justify-center no-underline"
           :aria-label="brand"
           @click="onLogoClick"
@@ -268,19 +273,24 @@ onUnmounted(() => {
           >
             {{ brand }}
           </span>
-        </a>
+        </NuxtLink>
 
-        <div
-          class="flex items-center justify-end transition-opacity"
-          :class="open && 'pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100'"
-        >
-          <UiButton
-            :variant="onDark ? 'light' : 'primary'"
-            size="sm"
-            @click="onReserve"
+        <div class="flex items-center justify-end gap-2 sm:gap-3">
+          <!-- Keep language toggle visible while the mobile menu is open -->
+          <LocaleSwitcher :on-dark="onDark || open" />
+
+          <div
+            class="transition-opacity"
+            :class="open && 'pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100'"
           >
-            Reserve
-          </UiButton>
+            <UiButton
+              :variant="onDark || open ? 'light' : 'primary'"
+              size="sm"
+              @click="onReserve"
+            >
+              {{ t('chrome.reserve') }}
+            </UiButton>
+          </div>
         </div>
       </div>
     </div>

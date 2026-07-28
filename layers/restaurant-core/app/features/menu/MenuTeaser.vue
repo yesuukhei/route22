@@ -15,13 +15,14 @@ defineProps<{
 </script>
 
 <template>
-  <section id="menu" class="bg-surface py-section" aria-label="Menus">
+  <section id="menu" class="atmosphere-in bg-surface py-section" aria-label="Menus">
     <div class="mx-auto w-[min(100%-2.5rem,72rem)]">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
         <div class="max-w-[36rem]">
           <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">
             Menus
           </p>
+          <span class="mark-rule" aria-hidden="true" />
           <h2 class="mt-5 max-w-[10ch] font-display text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[0.92] tracking-[-0.05em] text-balance">
             {{ title }}
           </h2>

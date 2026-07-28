@@ -25,7 +25,7 @@ function cellClass(index: number) {
 <template>
   <section
     id="quote"
-    class="overflow-hidden bg-surface py-section"
+    class="atmosphere-in overflow-hidden bg-surface py-section"
     aria-label="Atmosphere and guest note"
   >
     <template v-if="images?.length">
@@ -33,16 +33,13 @@ function cellClass(index: number) {
         <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">
           {{ eyebrow || 'The room' }}
         </p>
+        <span class="mark-rule" aria-hidden="true" />
         <p
           v-if="caption"
           class="mt-3 max-w-[36rem] text-sm leading-relaxed text-muted/85 md:text-base"
         >
           {{ caption }}
         </p>
-        <div
-          class="mt-5 h-px w-12 bg-border"
-          aria-hidden="true"
-        />
       </div>
 
       <ul
@@ -75,6 +72,7 @@ function cellClass(index: number) {
       <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">
         From the table
       </p>
+      <span class="mark-rule mark-rule-wide mark-rule-center" aria-hidden="true" />
 
       <blockquote class="m-0 mt-8 md:mt-10">
         <p class="font-display text-[clamp(1.85rem,4.5vw,3.25rem)] font-bold leading-[1.15] tracking-[-0.04em] text-balance text-foreground">

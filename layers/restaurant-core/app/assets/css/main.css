@@ -20,6 +20,7 @@
 
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
 
   /* Soft-rounded system: calm surfaces, pill CTAs */
   --radius-sm: 1rem;

@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { useRestaurant } from '../composables/useRestaurant'
+import { useSiteNav } from '../composables/useSiteNav'
 import { useRestaurantSeo } from '../utils/seo'
 
 const route = useRoute()
 const { restaurant } = useRestaurant()
+const nav = useSiteNav()
+const getRouteBaseName = useRouteBaseName()
 
 useRestaurantSeo()
 
 /** /menu opens as a dark room — match layout so transparent header isn’t cream. */
-const darkShell = computed(() => route.path === '/menu')
+const darkShell = computed(() => getRouteBaseName(route) === 'menu')
 </script>
 
 <template>
@@ -24,11 +27,11 @@ const darkShell = computed(() => route.path === '/menu')
     <SiteHeader
       :brand="restaurant.name"
       :logo="restaurant.logo"
-      :nav="restaurant.navigation"
+      :nav="nav"
     />
     <main>
       <slot />
     </main>
-    <SiteFooter :restaurant="restaurant" :nav="restaurant.navigation" />
+    <SiteFooter :restaurant="restaurant" :nav="nav" />
   </div>
 </template>

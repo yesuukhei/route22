@@ -56,38 +56,75 @@ export const menusContent = {
   placeholderNote:
     'Guest favorites from public reviews and menu photos. Ask the team for today’s menu and pricing.',
 
-  /** Homepage: three photo paths into the full menus. */
+  /**
+   * Homepage teaser — bilingual now; full boards stay EN until CMS.
+   * CMS-shaped: { en, mn }.
+   */
   teaser: {
-    title: 'On the table.',
-    description: 'Guest favorites from dinner, brunch, and lunch.',
-    ctaLabel: 'All menus',
-    ctaHref: '/menu',
-    cards: [
-      {
-        id: 'dinner',
-        label: 'Dinner',
-        caption: 'Duck, lamb, pasta, wine',
-        href: '/menu?board=dinner',
-        image: img.dinner[0]!.src,
-        imageAlt: img.dinner[0]!.alt,
-      },
-      {
-        id: 'brunch',
-        label: 'Brunch',
-        caption: 'Weekend daytime spread',
-        href: '/menu?board=brunch',
-        image: img.brunch[1]!.src,
-        imageAlt: img.brunch[1]!.alt,
-      },
-      {
-        id: 'lunch',
-        label: 'Lunch',
-        caption: 'Set menus for the day',
-        href: '/menu?board=lunch',
-        image: img.lunch[1]!.src,
-        imageAlt: img.lunch[1]!.alt,
-      },
-    ],
+    en: {
+      title: "Hungry? Start here.",
+      description: "Dinner, brunch, and lunch — the dishes people ask for most.",
+      ctaLabel: "See all menus",
+      ctaHref: "/menu",
+      cards: [
+        {
+          id: "dinner",
+          label: "Dinner",
+          caption: "Duck, lamb, pasta, wine",
+          href: "/menu?board=dinner",
+          image: img.dinner[0]!.src,
+          imageAlt: img.dinner[0]!.alt,
+        },
+        {
+          id: "brunch",
+          label: "Brunch",
+          caption: "Weekend plates and coffee",
+          href: "/menu?board=brunch",
+          image: img.brunch[1]!.src,
+          imageAlt: img.brunch[1]!.alt,
+        },
+        {
+          id: "lunch",
+          label: "Lunch",
+          caption: "Set menus for the day",
+          href: "/menu?board=lunch",
+          image: img.lunch[1]!.src,
+          imageAlt: img.lunch[1]!.alt,
+        },
+      ],
+    },
+    mn: {
+      title: "Өлсөж байна уу? Эндээс эхлэ.",
+      description: "Оройн хоол, бранч, өдрийн хоол — хүмүүс их асуудаг хоолнууд.",
+      ctaLabel: "Бүх цэс харах",
+      ctaHref: "/menu",
+      cards: [
+        {
+          id: "dinner",
+          label: "Оройн хоол",
+          caption: "Нугас, хурга, гоймон, дарс",
+          href: "/menu?board=dinner",
+          image: img.dinner[0]!.src,
+          imageAlt: img.dinner[0]!.alt,
+        },
+        {
+          id: "brunch",
+          label: "Бранч",
+          caption: "Амралтын өдрийн хоол, кофе",
+          href: "/menu?board=brunch",
+          image: img.brunch[1]!.src,
+          imageAlt: img.brunch[1]!.alt,
+        },
+        {
+          id: "lunch",
+          label: "Өдрийн хоол",
+          caption: "Өдрийн сэт цэс",
+          href: "/menu?board=lunch",
+          image: img.lunch[1]!.src,
+          imageAlt: img.lunch[1]!.alt,
+        },
+      ],
+    },
   },
 
   boards: [

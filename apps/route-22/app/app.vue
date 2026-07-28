@@ -2,14 +2,30 @@
 /**
  * iOS-style sideways page slides (direction-aware).
  */
+const { locale } = useI18n()
+
+useHead({
+  htmlAttrs: {
+    lang: () => locale.value,
+  },
+})
+
 const transitionName = ref<'slide-left' | 'slide-right'>('slide-left')
 
 const router = useRouter()
 router.beforeEach((to, from) => {
   if (to.path === from.path) return
 
-  const toDepth = to.path.split('/').filter(Boolean).length
-  const fromDepth = from.path.split('/').filter(Boolean).length
+  // Locale switches keep the same page — skip slide chrome.
+  const toParts = to.path.split('/').filter(Boolean)
+  const fromParts = from.path.split('/').filter(Boolean)
+  const locales = new Set(['en', 'mn'])
+  const toLocale = locales.has(toParts[0] || '') ? toParts[0] : 'en'
+  const fromLocale = locales.has(fromParts[0] || '') ? fromParts[0] : 'en'
+  if (toLocale !== fromLocale) return
+
+  const toDepth = toParts.length
+  const fromDepth = fromParts.length
 
   // Deeper / forward → new page from the right. Back → from the left.
   transitionName.value = toDepth >= fromDepth ? 'slide-left' : 'slide-right'

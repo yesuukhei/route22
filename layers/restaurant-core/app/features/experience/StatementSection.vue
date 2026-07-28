@@ -90,13 +90,19 @@ onUnmounted(() => {
     class="relative overflow-hidden bg-surface"
     aria-label="About Route 22"
   >
+    <BrandWatermark22
+      class="absolute -left-4 top-1/2 z-0 -translate-y-1/2 md:-left-8 lg:left-[4%]"
+      tone="light"
+      size="section"
+    />
     <div
-      class="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-section md:grid-cols-12 md:gap-12 lg:gap-16"
+      class="relative z-[1] mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-section md:grid-cols-12 md:gap-12 lg:gap-16"
     >
       <div ref="copyRef" class="will-change-transform md:col-span-5">
         <p class="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
           On Tourist Street
         </p>
+        <span class="mark-rule" aria-hidden="true" />
         <h2
           class="mt-4 max-w-[12ch] font-display text-[clamp(2.4rem,5vw,4rem)] font-extrabold leading-[0.98] tracking-[-0.045em] text-balance text-foreground"
         >
@@ -112,7 +118,7 @@ onUnmounted(() => {
       <div
         v-if="image"
         ref="mediaRef"
-        class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-border/30 md:col-span-7 md:aspect-[5/4] md:min-h-[28rem]"
+        class="atmosphere-frame relative aspect-[4/5] overflow-hidden rounded-3xl bg-border/30 md:col-span-7 md:aspect-[5/4] md:min-h-[28rem]"
       >
         <img
           ref="imageRef"

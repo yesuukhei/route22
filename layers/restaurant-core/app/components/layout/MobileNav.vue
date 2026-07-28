@@ -14,6 +14,7 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const { t } = useI18n()
 const { prefersReducedMotion } = useMotionPreset('dialog')
 const { goToReservation } = useReservationPrefill()
 const { restaurant } = useRestaurant()
@@ -115,7 +116,7 @@ function onReserve() {
         class="fixed inset-0 z-40 flex flex-col bg-[#121211] text-foreground-light lg:hidden"
         role="dialog"
         aria-modal="true"
-        aria-label="Site navigation"
+        :aria-label="t('nav.site')"
         :initial="overlay.initial"
         :animate="overlay.animate"
         :exit="overlay.exit"
@@ -123,12 +124,12 @@ function onReserve() {
         <!-- Offset for sticky header controls -->
         <div class="flex min-h-0 flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-header">
           <p class="pt-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-foreground-light/45">
-            Menu
+            {{ t('nav.menuEyebrow') }}
           </p>
 
           <motion.nav
             class="mt-6 flex min-h-0 flex-1 flex-col justify-center gap-1"
-            aria-label="Mobile primary"
+            :aria-label="t('nav.mobile')"
             :initial="'hidden'"
             :animate="'visible'"
             :variants="listVariants"
@@ -158,14 +159,14 @@ function onReserve() {
               class="inline-flex w-full items-center justify-center rounded-full border border-primary bg-primary px-6 py-4 font-sans text-base font-semibold tracking-[0.01em] text-foreground-light transition-colors hover:bg-primary/90 active:bg-primary/85"
               @click="onReserve"
             >
-              Reserve a Table
+              {{ t('chrome.reserveTable') }}
             </button>
             <a
               v-if="phoneHref"
               :href="phoneHref"
               class="text-center text-sm font-medium tracking-[0.02em] text-foreground-light/55 no-underline underline-offset-4 hover:text-foreground-light hover:underline"
             >
-              Call {{ phone }}
+              {{ t('chrome.call', { phone }) }}
             </a>
           </div>
         </div>

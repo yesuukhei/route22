@@ -3,7 +3,6 @@
   --color-background: #141210;
   --color-surface: #f3efe8;
   --color-surface-soft: #f8f4ee;
-  /* Logo green sampled from /logo.jpg — pairs with teal seating */
   --color-primary: #446b62;
   --color-secondary: #141210;
   --color-accent: #5a8579;
@@ -16,8 +15,8 @@
 
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
 
-  /* Slightly tighter than spa-pill defaults */
   --radius-sm: 0.75rem;
   --radius-md: 1rem;
   --radius-lg: 1.25rem;
@@ -28,9 +27,266 @@
   --spacing-header: 4.3rem;
 }
 
-/* Quiet paper grain on light surfaces — atmosphere, not ornament */
+/*
+  Brass / aged stone — distinctive, not bright gold.
+  Spec: rgba(178, 154, 106, …)
+*/
+:root {
+  --brass: rgb(178, 154, 106);
+  --brass-soft: rgba(178, 154, 106, 0.35);
+  --brass-strong: rgba(178, 154, 106, 0.7);
+  --brass-on-dark: rgba(178, 154, 106, 0.45);
+}
+
+/* Atmosphere — paper grain + warm wash (2–4% feel) */
 body {
+  background-color: var(--color-surface);
   background-image:
-    radial-gradient(rgba(26, 23, 20, 0.035) 0.6px, transparent 0.6px);
-  background-size: 3px 3px;
+    radial-gradient(
+      ellipse 110% 70% at 50% -15%,
+      rgba(68, 107, 98, 0.07),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 45% at 100% 30%,
+      rgba(178, 154, 106, 0.05),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 0% 80%,
+      rgba(20, 18, 16, 0.03),
+      transparent 45%
+    ),
+    radial-gradient(rgba(26, 23, 20, 0.04) 0.65px, transparent 0.65px);
+  background-size: auto, auto, auto, 3.5px 3.5px;
+}
+
+.atmosphere-in {
+  position: relative;
+  isolation: isolate;
+}
+
+.atmosphere-in::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(9rem, 18vw);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 16, 0.055) 0%,
+    transparent 100%
+  );
+  z-index: 0;
+}
+
+.atmosphere-in > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft warm glow for dark sections (wine / reserve / footer) */
+.atmosphere-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.atmosphere-glow::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 70% 18%,
+    rgba(178, 154, 106, 0.12),
+    transparent 42%
+  );
+  z-index: 0;
+}
+
+.atmosphere-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft brass spotlight — static by default; live class tracks pointer */
+.cursor-spotlight {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    circle at 70% 18%,
+    rgba(178, 154, 106, 0.12),
+    transparent 42%
+  );
+}
+
+.cursor-spotlight-live {
+  background: radial-gradient(
+    circle 24rem at var(--spot-x, 70%) var(--spot-y, 18%),
+    rgba(178, 154, 106, 0.14),
+    transparent 52%
+  );
+}
+
+/* —— Brass rules —— */
+.mark-rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin-top: 0.85rem;
+  background: var(--brass-soft);
+}
+
+.mark-rule-wide {
+  width: 5rem;
+}
+
+.mark-rule-light {
+  background: var(--brass-on-dark);
+}
+
+.mark-rule-center {
+  margin-inline: auto;
+}
+
+.brass-hairline {
+  border-color: var(--brass-soft) !important;
+}
+
+.brass-divide-y {
+  border-top: 1px solid var(--brass-soft);
+  border-bottom: 1px solid var(--brass-soft);
+}
+
+.brass-divide-y > * + * {
+  border-top: 1px solid var(--brass-soft);
+}
+
+/* Large “22” watermark */
+.brand-22 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.brand-22-light {
+  color: rgba(26, 23, 20, 0.075);
+}
+
+.brand-22-dark {
+  color: rgba(243, 239, 232, 0.085);
+}
+
+.brand-22-section {
+  font-size: clamp(8rem, 28vw, 16rem);
+}
+
+.brand-22-footer {
+  font-size: clamp(5rem, 18vw, 9rem);
+}
+
+.brand-22-panel {
+  font-size: clamp(4rem, 12vw, 7rem);
+}
+
+/* Route-line connector */
+.route-line {
+  display: block;
+  width: 2.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+.route-line-light {
+  color: var(--brass-soft);
+}
+
+.route-line-dark {
+  color: var(--brass-on-dark);
+}
+
+.route-line-active {
+  color: var(--brass);
+}
+
+/* Media vignette only */
+.atmosphere-frame {
+  position: relative;
+  isolation: isolate;
+}
+
+.atmosphere-frame::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(26, 23, 20, 0.08);
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 40%,
+    transparent 40%,
+    rgba(20, 18, 16, 0.12) 100%
+  );
+  z-index: 1;
+}
+
+/*
+  Brick-inspired grid — offset bond, thin lines only.
+  Larger modules so the half-brick offset reads; keep opacity low.
+  Use on one light section max (Visit).
+*/
+.brick-grid {
+  --brick-w: 5.5rem;
+  --brick-h: 2.35rem;
+  --brick-line: rgba(26, 23, 20, 0.035);
+  position: relative;
+  isolation: isolate;
+}
+
+.brick-grid::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.85;
+  background-image:
+    /* horizontal courses */
+    linear-gradient(var(--brick-line) 1px, transparent 1px),
+    /* vertical joints — even courses */
+    linear-gradient(90deg, var(--brick-line) 1px, transparent 1px),
+    /* vertical joints — odd courses (half-brick offset) */
+    linear-gradient(90deg, var(--brick-line) 1px, transparent 1px);
+  background-size:
+    100% var(--brick-h),
+    var(--brick-w) calc(var(--brick-h) * 2),
+    var(--brick-w) calc(var(--brick-h) * 2);
+  background-position:
+    0 0,
+    0 0,
+    calc(var(--brick-w) / 2) var(--brick-h);
+  /* Soften so it reads as atmosphere, not graph paper */
+  mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    #000 10%,
+    transparent 78%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    #000 10%,
+    transparent 78%
+  );
+}
+
+.brick-grid-dark {
+  --brick-line: rgba(243, 239, 232, 0.045);
+}
+
+/* Content above the brick layer (atmosphere-in already lifts children) */
+.brick-grid > * {
+  position: relative;
+  z-index: 1;
 }

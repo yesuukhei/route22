@@ -1,40 +1,45 @@
 <script setup lang="ts">
-import type { EventItem } from '../../types/content'
+import type { EventItem } from "../../types/content";
 
 const props = defineProps<{
-  title: string
-  description: string
-  note?: string
-  items: EventItem[]
-}>()
+  title: string;
+  description: string;
+  note?: string;
+  items: EventItem[];
+}>();
 
-const { goToReservation } = useReservationPrefill()
+const { goToReservation } = useReservationPrefill();
 
-const activeIndex = ref(0)
+const activeIndex = ref(0);
 
-const active = computed(() => props.items[activeIndex.value] || props.items[0])
+const active = computed(() => props.items[activeIndex.value] || props.items[0]);
 
 function setActive(index: number) {
-  if (index < 0 || index >= props.items.length) return
-  activeIndex.value = index
+  if (index < 0 || index >= props.items.length) return;
+  activeIndex.value = index;
 }
 </script>
 
 <template>
   <section
     id="events"
-    class="bg-surface py-section"
+    class="atmosphere-in bg-surface py-section"
     aria-label="Upcoming nights"
   >
     <div class="mx-auto w-[min(100%-2.5rem,72rem)]">
       <MotionReveal class="max-w-[40rem]">
-        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">
+        <p
+          class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted"
+        >
           Nights
         </p>
-        <h2 class="mt-4 font-display text-[clamp(2.75rem,6.5vw,4.75rem)] font-extrabold tracking-[-0.05em] text-balance">
+        <span class="mark-rule" aria-hidden="true" />
+        <h2
+          class="mt-5 max-w-[14ch] font-display text-[clamp(2.75rem,7vw,5.25rem)] font-extrabold leading-[0.92] tracking-[-0.05em] text-balance text-foreground"
+        >
           {{ title }}
         </h2>
-        <p class="mt-5 text-lg leading-[1.7] text-muted md:text-xl">
+        <p class="mt-5 text-base leading-[1.7] text-muted md:text-lg">
           {{ description }}
         </p>
         <p v-if="note" class="mt-3 text-sm leading-relaxed text-muted/80">
@@ -48,7 +53,9 @@ function setActive(index: number) {
       >
         <!-- Hero image — top on mobile, right on desktop -->
         <div class="order-1 relative lg:order-2 lg:col-span-7">
-          <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-border/40 sm:aspect-[5/4] lg:sticky lg:top-[calc(var(--spacing-header)+1.25rem)] lg:aspect-auto lg:min-h-[min(72vh,38rem)]">
+          <div
+            class="atmosphere-frame relative aspect-[4/5] overflow-hidden rounded-3xl bg-border/40 sm:aspect-[5/4] lg:sticky lg:top-[calc(var(--spacing-header)+1.25rem)] lg:aspect-auto lg:min-h-[min(72vh,38rem)]"
+          >
             <Transition
               mode="out-in"
               enter-active-class="transition duration-500 ease-out"
@@ -67,17 +74,21 @@ function setActive(index: number) {
                 height="1500"
                 loading="eager"
                 decoding="async"
-              >
+              />
             </Transition>
 
             <div
-              class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/70 via-background/20 to-transparent p-6 pt-20 text-foreground-light"
+              class="pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-background/70 via-background/20 to-transparent p-6 pt-20 text-foreground-light"
             >
-              <p class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-foreground-light/60">
+              <p
+                class="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-foreground-light/60"
+              >
                 {{ active.dateLabel }}
                 <span v-if="active.timeLabel"> · {{ active.timeLabel }}</span>
               </p>
-              <p class="mt-2 font-display text-2xl font-extrabold tracking-[-0.04em] sm:text-3xl">
+              <p
+                class="mt-2 font-display text-2xl font-extrabold tracking-[-0.04em] sm:text-3xl"
+              >
                 {{ active.title }}
               </p>
             </div>
@@ -86,24 +97,34 @@ function setActive(index: number) {
 
         <!-- Agenda -->
         <div class="order-2 lg:order-1 lg:col-span-5">
-          <ul class="m-0 list-none border-t border-border p-0" role="listbox" aria-label="Night agenda">
+          <ul
+            class="brass-divide-y m-0 list-none p-0"
+            role="listbox"
+            aria-label="Night agenda"
+          >
             <li
               v-for="(item, index) in items"
               :key="item.id"
-              class="border-b border-border"
+              class="border-0"
             >
               <button
                 type="button"
                 role="option"
                 :aria-selected="index === activeIndex"
                 class="grid w-full grid-cols-[6.5rem_1fr] gap-4 border-0 bg-transparent py-6 text-left transition-opacity sm:grid-cols-[7.5rem_1fr] sm:gap-6"
-                :class="index === activeIndex ? 'opacity-100' : 'opacity-45 hover:opacity-80'"
+                :class="
+                  index === activeIndex
+                    ? 'opacity-100'
+                    : 'opacity-45 hover:opacity-80'
+                "
                 @mouseenter="setActive(index)"
                 @focus="setActive(index)"
                 @click="setActive(index)"
               >
                 <div class="min-w-0">
-                  <p class="font-display text-base font-bold tracking-[-0.03em] sm:text-lg">
+                  <p
+                    class="font-display text-base font-bold tracking-[-0.03em] sm:text-lg"
+                  >
                     {{ item.dateLabel }}
                   </p>
                   <p
@@ -114,10 +135,14 @@ function setActive(index: number) {
                   </p>
                 </div>
                 <div class="min-w-0">
-                  <h3 class="font-display text-[clamp(1.35rem,2.5vw,1.75rem)] font-extrabold tracking-[-0.035em]">
+                  <h3
+                    class="font-display text-[clamp(1.35rem,2.5vw,1.75rem)] font-extrabold tracking-[-0.035em]"
+                  >
                     {{ item.title }}
                   </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+                  <p
+                    class="mt-2 text-sm leading-relaxed text-muted sm:text-base"
+                  >
                     {{ item.body }}
                   </p>
                 </div>
