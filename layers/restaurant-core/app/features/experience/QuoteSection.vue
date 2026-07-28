@@ -4,21 +4,22 @@
  * Images edge-to-edge; quote stays readable in a narrow column.
  */
 defineProps<{
-  quote: string
-  attribution: string
-  context?: string
-  eyebrow?: string
+  quote: string;
+  attribution: string;
+  context?: string;
+  eyebrow?: string;
   /** Short editorial line under the eyebrow, e.g. "Brick · loft light · flowers" */
-  caption?: string
-  images?: { id: string; src: string; alt: string }[]
-}>()
+  caption?: string;
+  images?: { id: string; src: string; alt: string; video?: string }[];
+}>();
 
 /** Asymmetric bento: first cell is the large anchor. */
 function cellClass(index: number) {
   if (index === 0) {
-    return 'col-span-2 aspect-[16/10] md:row-span-2 md:aspect-auto md:h-full'
+    // Desktop height comes from explicit grid rows — MediaCover is absolute.
+    return "col-span-2 aspect-[16/10] md:row-span-2 md:aspect-auto md:h-full md:min-h-0";
   }
-  return 'aspect-[4/5] md:aspect-auto md:h-full'
+  return "aspect-[4/5] md:aspect-auto md:h-full md:min-h-0";
 }
 </script>
 
@@ -30,8 +31,10 @@ function cellClass(index: number) {
   >
     <template v-if="images?.length">
       <div class="mx-auto w-[min(100%-2.5rem,72rem)]">
-        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">
-          {{ eyebrow || 'The room' }}
+        <p
+          class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted"
+        >
+          {{ eyebrow || "The room" }}
         </p>
         <span class="mark-rule" aria-hidden="true" />
         <p
@@ -43,24 +46,16 @@ function cellClass(index: number) {
       </div>
 
       <ul
-        class="mt-6 grid w-full list-none grid-cols-2 gap-[2px] p-0 md:grid-cols-4 md:grid-rows-2 md:auto-rows-[minmax(12rem,26vh)]"
+        class="mt-6 grid w-full list-none grid-cols-2 gap-[2px] p-0 md:grid-cols-4 md:grid-rows-[repeat(2,minmax(12rem,26vh))]"
         aria-label="Restaurant atmosphere"
       >
         <li
           v-for="(image, index) in images"
           :key="image.id"
-          class="overflow-hidden border border-border"
+          class="relative overflow-hidden border border-border"
           :class="cellClass(index)"
         >
-          <img
-            :src="image.src"
-            :alt="image.alt"
-            class="h-full w-full object-cover"
-            width="960"
-            height="720"
-            loading="lazy"
-            decoding="async"
-          >
+          <MediaCover :src="image.src" :alt="image.alt" :video="image.video" />
         </li>
       </ul>
     </template>
@@ -69,24 +64,30 @@ function cellClass(index: number) {
       class="mx-auto w-[min(100%-2.5rem,56rem)] text-center"
       :class="images?.length ? 'mt-14 md:mt-16' : ''"
     >
-      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">
+      <p
+        class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted"
+      >
         From the table
       </p>
-      <span class="mark-rule mark-rule-wide mark-rule-center" aria-hidden="true" />
+      <span
+        class="mark-rule mark-rule-wide mark-rule-center"
+        aria-hidden="true"
+      />
 
       <blockquote class="m-0 mt-8 md:mt-10">
-        <p class="font-display text-[clamp(1.85rem,4.5vw,3.25rem)] font-bold leading-[1.15] tracking-[-0.04em] text-balance text-foreground">
+        <p
+          class="font-display text-[clamp(1.85rem,4.5vw,3.25rem)] font-bold leading-[1.15] tracking-[-0.04em] text-balance text-foreground"
+        >
           “{{ quote }}”
         </p>
         <footer class="mt-10">
           <cite class="not-italic">
-            <span class="block text-sm font-semibold tracking-[0.02em] text-foreground">
+            <span
+              class="block text-sm font-semibold tracking-[0.02em] text-foreground"
+            >
               {{ attribution }}
             </span>
-            <span
-              v-if="context"
-              class="mt-1 block text-sm text-muted"
-            >
+            <span v-if="context" class="mt-1 block text-sm text-muted">
               {{ context }}
             </span>
           </cite>

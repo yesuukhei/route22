@@ -1,41 +1,49 @@
 <script setup lang="ts">
-import type { RestaurantConfig } from '../../types/restaurant'
-import { localizeHourLabel } from '../../utils/localize-hours'
-import { toTelHref } from '../../utils/phone'
+import type { RestaurantConfig } from "../../types/restaurant";
+import { localizeHourLabel } from "../../utils/localize-hours";
+import { toTelHref } from "../../utils/phone";
 
 const props = defineProps<{
-  title: string
-  description: string
-  restaurant: RestaurantConfig
-  image: string
-  imageAlt: string
-  verificationNote?: string
-}>()
+  title: string;
+  description: string;
+  restaurant: RestaurantConfig;
+  image: string;
+  imageAlt: string;
+  video?: string;
+  verificationNote?: string;
+}>();
 
-const { t } = useI18n()
-const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone))
-const socialLinks = computed(() => props.restaurant.social || [])
+const { t } = useI18n();
+const phoneHref = computed(() => toTelHref(props.restaurant.contact.phone));
+const socialLinks = computed(() => props.restaurant.social || []);
 
 /** First line of address for giant type. */
 const streetLine = computed(() => {
-  const parts = props.restaurant.contact.address.split(',')
-  return parts[0]?.trim() || props.restaurant.contact.address
-})
+  const parts = props.restaurant.contact.address.split(",");
+  return parts[0]?.trim() || props.restaurant.contact.address;
+});
 </script>
 
 <template>
   <!--
     Visit: address as display type — quiet luxury, not equal 2-col card layout.
   -->
-  <section id="visit" class="atmosphere-in brick-grid bg-surface-soft py-section">
+  <section
+    id="visit"
+    class="atmosphere-in brick-grid bg-surface-soft py-section"
+  >
     <div class="mx-auto w-[min(100%-2.5rem,72rem)]">
       <!-- Address leads — no eyebrow theater -->
-      <h2 class="max-w-[12ch] font-display text-[clamp(3rem,8vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.055em]">
+      <h2
+        class="max-w-[12ch] font-display text-[clamp(3rem,8vw,6rem)] font-extrabold leading-[0.9] tracking-[-0.055em]"
+      >
         {{ streetLine }}
       </h2>
       <span class="mark-rule mark-rule-wide" aria-hidden="true" />
 
-      <p class="mt-6 max-w-[32rem] text-base leading-[1.7] text-muted md:text-lg">
+      <p
+        class="mt-6 max-w-[32rem] text-base leading-[1.7] text-muted md:text-lg"
+      >
         {{ description }}
       </p>
       <p
@@ -48,11 +56,21 @@ const streetLine = computed(() => {
       <div class="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
         <dl class="grid gap-8 lg:col-span-5">
           <div>
-            <dt class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">{{ t('chrome.address') }}</dt>
-            <dd class="mt-2 m-0 text-lg leading-[1.55]">{{ restaurant.contact.address }}</dd>
+            <dt
+              class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted"
+            >
+              {{ t("chrome.address") }}
+            </dt>
+            <dd class="mt-2 m-0 text-lg leading-[1.55]">
+              {{ restaurant.contact.address }}
+            </dd>
           </div>
           <div>
-            <dt class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">{{ t('chrome.phone') }}</dt>
+            <dt
+              class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted"
+            >
+              {{ t("chrome.phone") }}
+            </dt>
             <dd class="mt-2 m-0 text-lg">
               <a
                 v-if="phoneHref"
@@ -65,11 +83,17 @@ const streetLine = computed(() => {
             </dd>
           </div>
           <div>
-            <dt class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted">{{ t('chrome.hours') }}</dt>
+            <dt
+              class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted"
+            >
+              {{ t("chrome.hours") }}
+            </dt>
             <dd class="mt-2 m-0 text-lg">
               <ul class="m-0 grid list-none gap-2 p-0">
                 <li v-for="item in restaurant.hours" :key="item.label">
-                  <span class="font-semibold">{{ localizeHourLabel(item.label, t) }}</span>
+                  <span class="font-semibold">{{
+                    localizeHourLabel(item.label, t)
+                  }}</span>
                   <span class="text-muted"> — {{ item.value }}</span>
                 </li>
               </ul>
@@ -82,7 +106,7 @@ const streetLine = computed(() => {
               size="lg"
               :href="phoneHref"
             >
-              {{ t('chrome.call', { phone: restaurant.contact.phone }) }}
+              {{ t("chrome.call", { phone: restaurant.contact.phone }) }}
             </UiButton>
             <UiButton
               v-if="restaurant.contact.mapUrl"
@@ -90,7 +114,7 @@ const streetLine = computed(() => {
               size="lg"
               :href="restaurant.contact.mapUrl"
             >
-              {{ t('chrome.directions') }}
+              {{ t("chrome.directions") }}
             </UiButton>
           </div>
           <SiteSocialLinks
@@ -102,16 +126,10 @@ const streetLine = computed(() => {
         </dl>
 
         <div class="lg:col-span-6 lg:col-start-7">
-          <div class="atmosphere-frame relative aspect-[4/5] overflow-hidden rounded-3xl bg-border/40 md:aspect-[5/4]">
-            <img
-              :src="image"
-              :alt="imageAlt"
-              class="absolute inset-0 h-full w-full object-cover"
-              width="1200"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
+          <div
+            class="atmosphere-frame relative aspect-[4/5] overflow-hidden rounded-3xl bg-border/40 md:aspect-[4/5]"
+          >
+            <MediaCover :src="image" :alt="imageAlt" :video="video" />
           </div>
         </div>
       </div>

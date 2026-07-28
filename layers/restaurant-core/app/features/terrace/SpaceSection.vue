@@ -9,12 +9,14 @@ const props = defineProps<{
     body: string
     image: string
     imageAlt: string
+    video?: string
   }
   terrace: {
     title: string
     body: string
     image: string
     imageAlt: string
+    video?: string
   }
 }>()
 
@@ -28,6 +30,7 @@ const beats = computed(() => [
     body: props.indoor.body,
     image: props.indoor.image,
     imageAlt: props.indoor.imageAlt,
+    video: props.indoor.video,
   },
   {
     id: 'terrace',
@@ -36,6 +39,7 @@ const beats = computed(() => [
     body: props.terrace.body,
     image: props.terrace.image,
     imageAlt: props.terrace.imageAlt,
+    video: props.terrace.video,
   },
 ])
 
@@ -43,11 +47,11 @@ const activeIndex = ref(0)
 const sectionRef = ref<HTMLElement | null>(null)
 const storyRef = ref<HTMLElement | null>(null)
 const frameRef = ref<HTMLElement | null>(null)
-const imageEls = ref<HTMLImageElement[]>([])
+const imageEls = ref<(HTMLImageElement | HTMLVideoElement)[]>([])
 const beatEls = ref<HTMLElement[]>([])
 const copyEls = ref<HTMLElement[]>([])
 const copyColumnRef = ref<HTMLElement | null>(null)
-const mobileImageEls = ref<HTMLImageElement[]>([])
+const mobileImageEls = ref<(HTMLImageElement | HTMLVideoElement)[]>([])
 const progressRef = ref<HTMLElement | null>(null)
 
 let ctx: ReturnType<typeof gsap.context> | null = null
@@ -56,11 +60,23 @@ let ctx: ReturnType<typeof gsap.context> | null = null
 const PARALLAX_SCALE = 1.22
 
 function setImageRef(el: unknown, index: number) {
-  if (el instanceof HTMLImageElement) imageEls.value[index] = el
+  if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement) {
+    imageEls.value[index] = el
+    if (el instanceof HTMLVideoElement) {
+      el.muted = true
+      void el.play().catch(() => {})
+    }
+  }
 }
 
 function setMobileImageRef(el: unknown, index: number) {
-  if (el instanceof HTMLImageElement) mobileImageEls.value[index] = el
+  if (el instanceof HTMLImageElement || el instanceof HTMLVideoElement) {
+    mobileImageEls.value[index] = el
+    if (el instanceof HTMLVideoElement) {
+      el.muted = true
+      void el.play().catch(() => {})
+    }
+  }
 }
 
 function setBeatRef(el: unknown, index: number) {
@@ -259,19 +275,36 @@ onUnmounted(() => {
         ref="frameRef"
         class="relative sticky top-header col-span-7 h-[min(85vh,46rem)] overflow-hidden rounded-3xl bg-border/40 lg:col-span-7"
       >
-        <img
-          v-for="(beat, index) in beats"
-          :key="beat.id"
-          :ref="(el) => setImageRef(el, index)"
-          :src="beat.image"
-          :alt="beat.imageAlt"
-          class="absolute inset-0 h-full w-full object-cover will-change-transform"
-          width="1400"
-          height="1050"
-          :loading="index === 0 ? 'eager' : 'lazy'"
-          decoding="async"
-          referrerpolicy="no-referrer"
-        >
+        <template v-for="(beat, index) in beats" :key="beat.id">
+          <video
+            v-if="beat.video"
+            :ref="(el) => setImageRef(el, index)"
+            class="absolute inset-0 h-full w-full object-cover will-change-transform"
+            :poster="beat.image"
+            :aria-label="beat.imageAlt"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+            disablepictureinpicture
+          >
+            <source :src="beat.video" type="video/mp4">
+          </video>
+          <img
+            v-else
+            :ref="(el) => setImageRef(el, index)"
+            :src="beat.image"
+            :alt="beat.imageAlt"
+            class="absolute inset-0 h-full w-full object-cover will-change-transform"
+            width="1400"
+            height="1050"
+            :loading="index === 0 ? 'eager' : 'lazy'"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          >
+        </template>
 
         <div
           class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/50 to-transparent"
@@ -324,7 +357,24 @@ onUnmounted(() => {
         class="min-w-0"
       >
         <div class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-border/40">
+          <video
+            v-if="beat.video"
+            :ref="(el) => setMobileImageRef(el, index)"
+            class="absolute inset-0 h-full w-full object-cover will-change-transform"
+            :poster="beat.image"
+            :aria-label="beat.imageAlt"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+            disablepictureinpicture
+          >
+            <source :src="beat.video" type="video/mp4">
+          </video>
           <img
+            v-else
             :ref="(el) => setMobileImageRef(el, index)"
             :src="beat.image"
             :alt="beat.imageAlt"

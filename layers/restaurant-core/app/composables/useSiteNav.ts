@@ -8,8 +8,7 @@ export function useSiteNav() {
   return computed<NavItem[]>(() => {
     const home = localePath('/')
     return [
-      { label: t('nav.rooms'), href: `${home}#paths` },
-      { label: t('nav.nights'), href: `${home}#events` },
+      { label: t('nav.moments'), href: `${home}#paths` },
       { label: t('nav.menu'), href: localePath('/menu') },
       { label: t('nav.visit'), href: `${home}#visit` },
     ]

@@ -24,6 +24,10 @@ const variants = computed(() => {
 })
 
 const isStaggerChild = computed(() => injected != null)
+
+// motion-v’s VariantType is stricter than our preset objects.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const motionVariants = computed(() => variants.value as any)
 </script>
 
 <template>
@@ -31,7 +35,7 @@ const isStaggerChild = computed(() => injected != null)
     v-if="isStaggerChild"
     :as="as"
     :class="$props.class"
-    :variants="variants"
+    :variants="motionVariants"
   >
     <slot />
   </motion.div>
@@ -42,7 +46,7 @@ const isStaggerChild = computed(() => injected != null)
     :initial="'hidden'"
     :while-in-view="'visible'"
     :viewport="{ once: true, margin: '-10% 0px' }"
-    :variants="variants"
+    :variants="motionVariants"
   >
     <slot />
   </motion.div>

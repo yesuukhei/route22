@@ -52,4 +52,5 @@ export interface MenuTeaserCard {
   href: string
   image: string
   imageAlt: string
+  video?: string
 }

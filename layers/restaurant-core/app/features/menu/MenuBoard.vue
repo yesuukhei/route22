@@ -14,7 +14,15 @@ const props = defineProps<{
   initialBoardId?: string
 }>()
 
-const boardId = ref(props.initialBoardId || props.boards[0]?.id || '')
+const route = useRoute()
+
+function boardFromQuery(raw: unknown) {
+  const id = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : ''
+  if (id && props.boards.some(b => b.id === id)) return id
+  return props.initialBoardId || props.boards[0]?.id || ''
+}
+
+const boardId = ref(boardFromQuery(route.query.board))
 const listOpen = ref(false)
 const drawerRef = ref<HTMLElement | null>(null)
 const openButtonRef = ref<HTMLButtonElement | null>(null)
@@ -65,8 +73,16 @@ watch(
   () => props.boards,
   (boards) => {
     if (!boards.find(b => b.id === boardId.value)) {
-      boardId.value = boards[0]?.id || ''
+      boardId.value = boardFromQuery(route.query.board)
     }
+  },
+)
+
+watch(
+  () => route.query.board,
+  (board) => {
+    const next = boardFromQuery(board)
+    if (next && next !== boardId.value) boardId.value = next
   },
 )
 
@@ -76,7 +92,10 @@ watch(boardId, (id) => {
   const url = new URL(window.location.href)
   if (id === props.boards[0]?.id) url.searchParams.delete('board')
   else url.searchParams.set('board', id)
-  history.replaceState(null, '', url.pathname + url.search + url.hash)
+  const next = url.pathname + url.search + url.hash
+  if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== next) {
+    history.replaceState(null, '', next)
+  }
 })
 
 watch(listOpen, (open) => {
@@ -91,14 +110,6 @@ watch(listOpen, (open) => {
       const closeBtn = drawerRef.value?.querySelector<HTMLElement>('[data-drawer-close]')
       closeBtn?.focus()
     })
-  }
-})
-
-onMounted(() => {
-  if (!import.meta.client) return
-  const q = new URLSearchParams(window.location.search).get('board')
-  if (q && props.boards.some(b => b.id === q)) {
-    boardId.value = q
   }
 })
 

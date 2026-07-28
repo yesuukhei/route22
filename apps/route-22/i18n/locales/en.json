@@ -2,6 +2,8 @@
   "nav": {
     "rooms": "Rooms",
     "nights": "Nights",
+    "moments": "Moments",
+    "terrace": "Terrace",
     "menu": "Menu",
     "visit": "Visit",
     "primary": "Primary",
@@ -31,16 +33,16 @@
     "switchTo": "Switch to {lang}"
   },
   "brand": {
-    "tagline": "Dinner and wine on Tourist Street — since 2017.",
-    "disclaimer": "Route 22 Restaurant & Wine Lounge, Ulaanbaatar."
+    "tagline": "Brunch, drinks, and evenings on Tourist Street — since 2017.",
+    "disclaimer": "Route 22 — urban social restaurant, Ulaanbaatar."
   },
   "hours": {
     "sunFri": "Sun–Fri",
     "sat": "Sat"
   },
   "seo": {
-    "title": "Route 22 — Restaurant & Wine Lounge, Ulaanbaatar",
-    "description": "Come for dinner, stay for the wine. European plates and a long wine list on Tourist Street, Ulaanbaatar."
+    "title": "Route 22 — Brunch, Drinks & Evenings, Ulaanbaatar",
+    "description": "Brunch, drinks, and evenings on Tourist Street. Seasonal food, wine, cocktails, and terrace seats in Ulaanbaatar."
   },
   "reservation": {
     "eyebrow": "Reserve",
@@ -62,9 +64,9 @@
     "partyHint": "Parties of 6 or more — calling often gets a faster confirmation.",
     "seatingLegend": "Where would you like to sit?",
     "seatingTerrace": "Terrace",
-    "seatingTerraceHint": "Open-air evenings",
+    "seatingTerraceHint": "Daytime and evening seats",
     "seatingIndoor": "Indoor",
-    "seatingIndoorHint": "Warm dining room",
+    "seatingIndoorHint": "Brick room & wine lounge",
     "seatingAny": "No preference",
     "seatingAnyHint": "We’ll suggest the best fit",
     "occasion": "Occasion",

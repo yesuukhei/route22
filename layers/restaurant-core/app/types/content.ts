@@ -27,6 +27,7 @@ export interface GalleryImage {
   id: string
   src: string
   alt: string
+  video?: string
   aspect?: 'portrait' | 'landscape' | 'square'
 }
 
@@ -43,6 +44,13 @@ export interface PathCard {
   body: string
   image: string
   imageAlt: string
+  /** Optional muted loop video (demo). Falls back to image poster. */
+  video?: string
+  /**
+   * Extra stills/clips for this moment (hero stays `image` / `video`).
+   * UI should show a short strip — not every asset at once.
+   */
+  gallery?: GalleryImage[]
   actionLabel: string
   href?: string
   seating?: 'terrace' | 'indoor' | 'no-preference'

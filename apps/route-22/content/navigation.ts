@@ -5,8 +5,7 @@ import type { NavItem } from '../../../layers/restaurant-core/app/types/restaura
  * Runtime UI uses `useSiteNav()` (locale-aware labels + paths).
  */
 export const navigation: NavItem[] = [
-  { label: 'Rooms', href: '/#paths' },
-  { label: 'Nights', href: '/#events' },
+  { label: 'Moments', href: '/#paths' },
   { label: 'Menu', href: '/menu' },
   { label: 'Visit', href: '/#visit' },
 ]

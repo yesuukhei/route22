@@ -61,17 +61,12 @@ defineProps<{
             class="group relative block overflow-hidden rounded-3xl bg-border/40 no-underline"
           >
             <div class="relative aspect-[3/4]">
-              <img
+              <MediaCover
                 :src="card.image"
                 :alt="card.imageAlt"
-                class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                width="900"
-                height="1200"
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-                draggable="false"
-              >
+                :video="card.video"
+                class="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              />
               <div
                 class="absolute inset-0 bg-gradient-to-t from-background/75 via-background/10 to-transparent"
                 aria-hidden="true"
@@ -100,7 +95,7 @@ defineProps<{
     </div>
 
     <p class="mx-auto mt-5 w-[min(100%-2.5rem,72rem)] text-xs text-muted/80 md:hidden">
-      Swipe for brunch & lunch
+      Swipe for more menus
     </p>
   </section>
 </template>

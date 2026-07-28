@@ -1,9 +1,9 @@
-/* Route 22 — warm loft dining (brick / light / flowers) */
+/* Route 22 — brunch through evening (daylight sage + soft brass) */
 @theme {
   --color-background: #141210;
   --color-surface: #f3efe8;
   --color-surface-soft: #f8f4ee;
-  --color-primary: #446b62;
+  --color-primary: #3f655c;
   --color-secondary: #141210;
   --color-accent: #5a8579;
   --color-foreground: #1a1714;
@@ -28,7 +28,7 @@
 }
 
 /*
-  Brass / aged stone — distinctive, not bright gold.
+  Brass / aged stone — evening signal.
   Spec: rgba(178, 154, 106, …)
 */
 :root {
@@ -38,26 +38,26 @@
   --brass-on-dark: rgba(178, 154, 106, 0.45);
 }
 
-/* Atmosphere — paper grain + warm wash (2–4% feel) */
+/* Atmosphere — daylight sage + soft evening brass wash */
 body {
   background-color: var(--color-surface);
   background-image:
     radial-gradient(
       ellipse 110% 70% at 50% -15%,
-      rgba(68, 107, 98, 0.07),
+      rgba(63, 101, 92, 0.08),
       transparent 55%
     ),
     radial-gradient(
-      ellipse 70% 45% at 100% 30%,
-      rgba(178, 154, 106, 0.05),
-      transparent 50%
+      ellipse 55% 40% at 100% 18%,
+      rgba(178, 154, 106, 0.09),
+      transparent 52%
     ),
     radial-gradient(
       ellipse 60% 40% at 0% 80%,
       rgba(20, 18, 16, 0.03),
       transparent 45%
     ),
-    radial-gradient(rgba(26, 23, 20, 0.04) 0.65px, transparent 0.65px);
+    radial-gradient(rgba(26, 23, 20, 0.035) 0.65px, transparent 0.65px);
   background-size: auto, auto, auto, 3.5px 3.5px;
 }
 

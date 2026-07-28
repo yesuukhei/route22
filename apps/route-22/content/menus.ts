@@ -1,4 +1,5 @@
 import type { MenuBoard } from '../../../layers/restaurant-core/app/types/menu'
+import { pack } from './media-pack'
 
 /**
  * Route 22 menus — dinner (à la carte), brunch, lunch sets.
@@ -47,81 +48,92 @@ const img = {
       alt: 'Lunch set with grilled fish, fried rice, salad, and cola',
     },
   ],
+  drinks: {
+    src: pack.goldenHourSpritz.poster,
+    alt: 'Aperol Spritz at Route 22',
+  },
+  gatherer: {
+    src: pack.gathererBrunch.poster,
+    alt: 'Gatherer brunch bowl at Route 22',
+    video: pack.gathererBrunch.video,
+  },
 } as const
 
 export const menusContent = {
   title: 'Menus',
   description:
-    'Dinner à la carte, weekend brunch, and lunch sets — dishes guests name most often.',
+    'Brunch, à la carte, and wine & cocktails — plus lunch sets when you need a faster midday table.',
   placeholderNote:
     'Guest favorites from public reviews and menu photos. Ask the team for today’s menu and pricing.',
 
   /**
-   * Homepage teaser — bilingual now; full boards stay EN until CMS.
-   * CMS-shaped: { en, mn }.
+   * Homepage teaser cards must map 1:1 to board ids (brunch / dinner / drinks).
+   * Lunch stays on /menu as a fourth board. CMS-shaped teaser: { en, mn }.
    */
   teaser: {
     en: {
-      title: "Hungry? Start here.",
-      description: "Dinner, brunch, and lunch — the dishes people ask for most.",
+      title: "What are you in the mood for?",
+      description: "Brunch, à la carte, and wine & cocktails — start wherever the day is.",
       ctaLabel: "See all menus",
       ctaHref: "/menu",
       cards: [
         {
+          id: "brunch",
+          label: "Brunch",
+          caption: "Weekend plates, bowls, coffee",
+          href: "/menu?board=brunch",
+          image: img.gatherer.src,
+          imageAlt: img.gatherer.alt,
+          video: img.gatherer.video,
+        },
+        {
           id: "dinner",
-          label: "Dinner",
-          caption: "Duck, lamb, pasta, wine",
+          label: "À la carte",
+          caption: "Pasta, seafood, seasonal plates",
           href: "/menu?board=dinner",
           image: img.dinner[0]!.src,
           imageAlt: img.dinner[0]!.alt,
         },
         {
-          id: "brunch",
-          label: "Brunch",
-          caption: "Weekend plates and coffee",
-          href: "/menu?board=brunch",
-          image: img.brunch[1]!.src,
-          imageAlt: img.brunch[1]!.alt,
-        },
-        {
-          id: "lunch",
-          label: "Lunch",
-          caption: "Set menus for the day",
-          href: "/menu?board=lunch",
-          image: img.lunch[1]!.src,
-          imageAlt: img.lunch[1]!.alt,
+          id: "drinks",
+          label: "Wine & cocktails",
+          caption: "150+ bottles, Spritz, late pours",
+          href: "/menu?board=drinks",
+          image: img.drinks.src,
+          imageAlt: img.drinks.alt,
         },
       ],
     },
     mn: {
-      title: "Өлсөж байна уу? Эндээс эхлэ.",
-      description: "Оройн хоол, бранч, өдрийн хоол — хүмүүс их асуудаг хоолнууд.",
+      title: "Юу идэх, уух вэ?",
+      description: "Бранч, а ля карт, дарс & коктейль — өдрийнхөө цагаар эхлэ.",
       ctaLabel: "Бүх цэс харах",
       ctaHref: "/menu",
       cards: [
-        {
-          id: "dinner",
-          label: "Оройн хоол",
-          caption: "Нугас, хурга, гоймон, дарс",
-          href: "/menu?board=dinner",
-          image: img.dinner[0]!.src,
-          imageAlt: img.dinner[0]!.alt,
-        },
         {
           id: "brunch",
           label: "Бранч",
           caption: "Амралтын өдрийн хоол, кофе",
           href: "/menu?board=brunch",
-          image: img.brunch[1]!.src,
-          imageAlt: img.brunch[1]!.alt,
+          image: img.gatherer.src,
+          imageAlt: img.gatherer.alt,
+          video: img.gatherer.video,
         },
         {
-          id: "lunch",
-          label: "Өдрийн хоол",
-          caption: "Өдрийн сэт цэс",
-          href: "/menu?board=lunch",
-          image: img.lunch[1]!.src,
-          imageAlt: img.lunch[1]!.alt,
+          id: "dinner",
+          label: "А ля карт",
+          caption: "Гоймон, далайн хоол, улирлын хоол",
+          href: "/menu?board=dinner",
+          image: img.dinner[0]!.src,
+          imageAlt: img.dinner[0]!.alt,
+        },
+        {
+          id: "drinks",
+          label: "Дарс & коктейль",
+          caption: "150+ шил, Spritz, оройн аяга",
+          href: "/menu?board=drinks",
+          image: img.drinks.src,
+          imageAlt: img.drinks.alt,
         },
       ],
     },
@@ -129,10 +141,114 @@ export const menusContent = {
 
   boards: [
     {
+      id: 'brunch',
+      label: 'Brunch',
+      description: 'Weekend daytime plates — coffee, eggs, and terrace when in season.',
+      note: 'Brunch hours vary — confirm when you reserve.',
+      // Hero matches homepage teaser (gatherer), then Facebook brunch stills.
+      images: [
+        { src: img.gatherer.src, alt: img.gatherer.alt },
+        ...img.brunch,
+      ],
+      signatures: [
+        {
+          id: 'sig-gatherer',
+          name: 'Gatherer bowl',
+          description: 'Brunch bowl from the Route 22 table.',
+          image: img.gatherer.src,
+          imageAlt: img.gatherer.alt,
+        },
+        {
+          id: 'sig-spread',
+          name: 'Brunch spread',
+          description: 'Plates for the table.',
+          image: img.brunch[0]!.src,
+          imageAlt: img.brunch[0]!.alt,
+        },
+        {
+          id: 'sig-burger',
+          name: 'Breakfast burger',
+          description: 'Egg, bacon, wedges — from menu photos.',
+          image: img.brunch[2]!.src,
+          imageAlt: img.brunch[2]!.alt,
+        },
+      ],
+      categories: [
+        {
+          id: 'brunch-plates',
+          label: 'Plates',
+          items: [
+            {
+              id: 'b1',
+              name: 'Full breakfast plate',
+              description: 'Eggs, bacon, sausage, and potatoes — from brunch photos.',
+              category: 'brunch-plates',
+              placeholder: true,
+            },
+            {
+              id: 'b2',
+              name: 'Breakfast burger',
+              description: 'Egg, bacon, and wedges on a sesame bun.',
+              category: 'brunch-plates',
+              placeholder: true,
+            },
+            {
+              id: 'b3',
+              name: 'Pancake stack',
+              description: 'Berries, cream, and syrup — from brunch photos.',
+              category: 'brunch-plates',
+              placeholder: true,
+            },
+            {
+              id: 'b4',
+              name: 'Avocado toast',
+              description: 'Seeded toast with egg or bacon — from brunch photos.',
+              category: 'brunch-plates',
+              placeholder: true,
+            },
+            {
+              id: 'b5',
+              name: 'Smoothie bowl',
+              description: 'Fruit-topped bowl from the brunch spread.',
+              category: 'brunch-plates',
+              placeholder: true,
+            },
+          ],
+        },
+        {
+          id: 'brunch-drinks',
+          label: 'Drinks',
+          items: [
+            {
+              id: 'bd1',
+              name: 'Coffee & latte',
+              description: 'Espresso drinks with brunch service.',
+              category: 'brunch-drinks',
+              placeholder: true,
+            },
+            {
+              id: 'bd2',
+              name: 'Fresh juice / smoothie',
+              description: 'Daytime cold drinks from brunch photos.',
+              category: 'brunch-drinks',
+              placeholder: true,
+            },
+            {
+              id: 'bd3',
+              name: 'Sparkling / brunch wine',
+              description: 'Ask the wine team for daytime pours.',
+              category: 'brunch-drinks',
+              placeholder: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
       id: 'dinner',
-      label: 'Dinner',
+      label: 'À la carte',
       description:
-        'European-fusion plates and wine — the dishes travelers mention most.',
+        'Seasonal plates — pasta, seafood, and the dishes guests name most.',
       images: [...img.dinner],
       signatures: [
         {
@@ -253,6 +369,35 @@ export const menusContent = {
             },
           ],
         },
+      ],
+    },
+    {
+      id: 'drinks',
+      label: 'Wine & cocktails',
+      description:
+        '150+ bottles, Spritz, and late pours — stay for one more glass after dinner.',
+      note: 'Ask the wine team for a pour. List changes with the cellar.',
+      images: [
+        { src: img.drinks.src, alt: img.drinks.alt },
+        { src: img.dinner[0]!.src, alt: img.dinner[0]!.alt },
+      ],
+      signatures: [
+        {
+          id: 'sig-spritz',
+          name: 'Aperol Spritz',
+          description: 'Terrace classic — golden hour pour.',
+          image: img.drinks.src,
+          imageAlt: img.drinks.alt,
+        },
+        {
+          id: 'sig-wine-service',
+          name: 'Wine service',
+          description: '150+ labels by the glass and bottle.',
+          image: img.dinner[0]!.src,
+          imageAlt: img.dinner[0]!.alt,
+        },
+      ],
+      categories: [
         {
           id: 'wine',
           label: 'Wine',
@@ -272,104 +417,38 @@ export const menusContent = {
               category: 'wine',
               placeholder: true,
             },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'brunch',
-      label: 'Brunch',
-      description: 'Weekend daytime plates — coffee, eggs, and terrace when in season.',
-      note: 'Brunch hours vary — confirm when you reserve.',
-      images: [...img.brunch],
-      signatures: [
-        {
-          id: 'sig-spread',
-          name: 'Brunch spread',
-          description: 'Plates for the table.',
-          image: img.brunch[0]!.src,
-          imageAlt: img.brunch[0]!.alt,
-        },
-        {
-          id: 'sig-sweet',
-          name: 'Pancakes & bowls',
-          description: 'From weekend brunch photos.',
-          image: img.brunch[1]!.src,
-          imageAlt: img.brunch[1]!.alt,
-        },
-        {
-          id: 'sig-burger',
-          name: 'Breakfast burger',
-          description: 'Egg, bacon, wedges — from menu photos.',
-          image: img.brunch[2]!.src,
-          imageAlt: img.brunch[2]!.alt,
-        },
-      ],
-      categories: [
-        {
-          id: 'brunch-plates',
-          label: 'Plates',
-          items: [
             {
-              id: 'b1',
-              name: 'Full breakfast plate',
-              description: 'Eggs, bacon, sausage, and potatoes — from brunch photos.',
-              category: 'brunch-plates',
-              placeholder: true,
-            },
-            {
-              id: 'b2',
-              name: 'Breakfast burger',
-              description: 'Egg, bacon, and wedges on a sesame bun.',
-              category: 'brunch-plates',
-              placeholder: true,
-            },
-            {
-              id: 'b3',
-              name: 'Pancake stack',
-              description: 'Berries, cream, and syrup — from brunch photos.',
-              category: 'brunch-plates',
-              placeholder: true,
-            },
-            {
-              id: 'b4',
-              name: 'Avocado toast',
-              description: 'Seeded toast with egg or bacon — from brunch photos.',
-              category: 'brunch-plates',
-              placeholder: true,
-            },
-            {
-              id: 'b5',
-              name: 'Smoothie bowl',
-              description: 'Fruit-topped bowl from the brunch spread.',
-              category: 'brunch-plates',
+              id: 'w3',
+              name: 'By the glass',
+              description: 'Rotating pours — ask what’s open tonight.',
+              category: 'wine',
               placeholder: true,
             },
           ],
         },
         {
-          id: 'brunch-drinks',
-          label: 'Drinks',
+          id: 'cocktails',
+          label: 'Cocktails',
           items: [
             {
-              id: 'bd1',
-              name: 'Coffee & latte',
-              description: 'Espresso drinks with brunch service.',
-              category: 'brunch-drinks',
+              id: 'c1',
+              name: 'Aperol Spritz',
+              description: 'Terrace favorite from afternoon into evening.',
+              category: 'cocktails',
               placeholder: true,
             },
             {
-              id: 'bd2',
-              name: 'Fresh juice / smoothie',
-              description: 'Daytime cold drinks from brunch photos.',
-              category: 'brunch-drinks',
+              id: 'c2',
+              name: 'House cocktails',
+              description: 'Ask the bar for today’s list.',
+              category: 'cocktails',
               placeholder: true,
             },
             {
-              id: 'bd3',
-              name: 'Sparkling / brunch wine',
-              description: 'Ask the wine team for daytime pours.',
-              category: 'brunch-drinks',
+              id: 'c3',
+              name: 'Late pours',
+              description: 'After-dinner drinks when you stay for another round.',
+              category: 'cocktails',
               placeholder: true,
             },
           ],

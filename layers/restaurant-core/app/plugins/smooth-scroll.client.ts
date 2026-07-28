@@ -66,11 +66,13 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
   })
 
-  nuxtApp.hook('app:beforeUnmount', () => {
-    gsap.ticker.remove(tick)
-    lenis.destroy()
-    document.documentElement.classList.remove('lenis', 'lenis-smooth')
-  })
+  if (import.meta.hot) {
+    import.meta.hot.dispose(() => {
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+      document.documentElement.classList.remove('lenis', 'lenis-smooth')
+    })
+  }
 
   return {
     provide: {

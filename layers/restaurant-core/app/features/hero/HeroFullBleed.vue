@@ -15,6 +15,8 @@ const props = defineProps<{
   tagline?: string
   image: string
   imageAlt: string
+  /** Optional muted loop video; `image` is the poster. */
+  video?: string
   primaryLabel: string
   secondaryLabel: string
   secondaryHref: string
@@ -30,7 +32,7 @@ const socialLinks = computed(() => restaurant.value.social || [])
 
 const sectionRef = ref<HTMLElement | null>(null)
 const frameRef = ref<HTMLElement | null>(null)
-const imageRef = ref<HTMLImageElement | null>(null)
+const mediaRef = ref<HTMLImageElement | HTMLVideoElement | null>(null)
 const overlayRef = ref<HTMLElement | null>(null)
 const contentRef = ref<HTMLElement | null>(null)
 const brandRef = ref<HTMLElement | null>(null)
@@ -45,7 +47,7 @@ let ctx: ReturnType<typeof gsap.context> | null = null
 onMounted(() => {
   const section = sectionRef.value
   const frame = frameRef.value
-  const image = imageRef.value
+  const media = mediaRef.value
   const overlay = overlayRef.value
   const content = contentRef.value
   const brand = brandRef.value
@@ -54,7 +56,12 @@ onMounted(() => {
   const body = bodyRef.value
   const cta = ctaRef.value
 
-  if (!section || !frame || !image || !overlay || !content || !brand || !title || !cta) {
+  if (media instanceof HTMLVideoElement) {
+    media.muted = true
+    void media.play().catch(() => {})
+  }
+
+  if (!section || !frame || !media || !overlay || !content || !brand || !title || !cta) {
     return
   }
 
@@ -66,7 +73,7 @@ onMounted(() => {
       '(min-width: 768px) and (prefers-reduced-motion: no-preference)',
       () => {
         gsap.set(frame, { transformOrigin: 'center center', force3D: true })
-        gsap.set(image, {
+        gsap.set(media, {
           scale: 1.1,
           transformOrigin: 'center center',
           force3D: true,
@@ -99,7 +106,7 @@ onMounted(() => {
         })
 
         tl.to(frame, { scale: 0.88 }, 0)
-          .to(image, { scale: 1.2 }, 0)
+          .to(media, { scale: 1.2 }, 0)
           .to(overlay, { opacity: 0.32 }, 0)
           .to(content, { y: -72 }, 0)
           .to(brand, { autoAlpha: 0 }, 0.08)
@@ -139,8 +146,25 @@ onUnmounted(() => {
         ref="frameRef"
         class="relative h-full w-full overflow-hidden will-change-transform"
       >
+        <video
+          v-if="video"
+          ref="mediaRef"
+          class="absolute inset-0 h-full w-full object-cover will-change-transform"
+          :poster="image"
+          :aria-label="imageAlt"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+        >
+          <source :src="video" type="video/mp4">
+        </video>
         <img
-          ref="imageRef"
+          v-else
+          ref="mediaRef"
           :src="image"
           :alt="imageAlt"
           class="absolute inset-0 h-full w-full object-cover will-change-transform"

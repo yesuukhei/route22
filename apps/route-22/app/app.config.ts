@@ -5,8 +5,8 @@ export default defineAppConfig({
     id: 'route-22',
     name: 'Route 22',
     logo: '/logo.jpg',
-    tagline: 'Dinner and wine on Tourist Street — since 2017.',
-    disclaimer: 'Route 22 Restaurant & Wine Lounge, Ulaanbaatar.',
+    tagline: 'Brunch, drinks, and evenings on Tourist Street — since 2017.',
+    disclaimer: 'Route 22 — urban social restaurant, Ulaanbaatar.',
     navigation,
 
     contact: {
@@ -44,10 +44,10 @@ export default defineAppConfig({
     },
 
     seo: {
-      title: 'Route 22 — Restaurant & Wine Lounge, Ulaanbaatar',
+      title: 'Route 22 — Brunch, Drinks & Evenings, Ulaanbaatar',
       description:
-        'Come for dinner, stay for the wine. European plates and a long wine list on Tourist Street, Ulaanbaatar.',
-      ogImage: 'https://www.pages.mn/images/covers/951f6-33135313_229143467819354_3962607161674039296_o.jpg',
+        'Brunch, drinks, and evenings on Tourist Street. Seasonal food, wine, cocktails, and terrace seats in Ulaanbaatar.',
+      ogImage: '/media/indoor.jpg',
     },
   },
 })

@@ -23,10 +23,14 @@ const initial = computed(() => {
 const enter = computed(() => {
   if (prefersReducedMotion.value) return { opacity: 1, y: 0 }
   const base = 'enter' in preset.value ? { ...preset.value.enter } : { opacity: 1, y: 0 }
-  if (props.delay && base.transition && typeof base.transition === 'object') {
+  const transition =
+    'transition' in base && base.transition && typeof base.transition === 'object'
+      ? base.transition
+      : null
+  if (props.delay && transition) {
     return {
       ...base,
-      transition: { ...base.transition, delay: props.delay },
+      transition: { ...transition, delay: props.delay },
     }
   }
   return base

@@ -1,189 +1,229 @@
 <script setup lang="ts">
-import type { Occasion, ReservationResult, SeatingPreference } from '../../types/reservation'
-import { toTelHref } from '../../utils/phone'
-import { formatReservationErrors, reservationSchema } from './schemas'
+import type {
+  Occasion,
+  ReservationResult,
+  SeatingPreference,
+} from "../../types/reservation";
+import { toTelHref } from "../../utils/phone";
+import { formatReservationErrors, reservationSchema } from "./schemas";
 
 defineProps<{
-  title: string
-  description: string
-}>()
+  title: string;
+  description: string;
+}>();
 
-const { t } = useI18n()
-const { restaurant } = useRestaurant()
-const { prefill } = useReservationPrefill()
+const { t } = useI18n();
+const { restaurant } = useRestaurant();
+const { prefill } = useReservationPrefill();
 
-const phoneDisplay = computed(() => restaurant.value.contact.phone)
-const phoneHref = computed(() => toTelHref(restaurant.value.contact.phone))
+const phoneDisplay = computed(() => restaurant.value.contact.phone);
+const phoneHref = computed(() => toTelHref(restaurant.value.contact.phone));
 
-const step = ref(1)
-const submitting = ref(false)
-const result = ref<ReservationResult | null>(null)
-const errors = ref<Record<string, string>>({})
+const step = ref(1);
+const submitting = ref(false);
+const result = ref<ReservationResult | null>(null);
+const errors = ref<Record<string, string>>({});
 
 const form = reactive({
-  date: '',
-  time: '19:00',
+  date: "",
+  time: "19:00",
   guests: 2,
-  seating: 'no-preference' as SeatingPreference,
-  occasion: 'none' as Occasion,
-  name: '',
-  phone: '',
-  email: '',
-  notes: '',
+  seating: "no-preference" as SeatingPreference,
+  occasion: "none" as Occasion,
+  name: "",
+  phone: "",
+  email: "",
+  notes: "",
   consent: false,
-})
+});
 
 const timeOptions = [
-  '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30',
-].map(value => ({ label: value, value }))
+  "17:30",
+  "18:00",
+  "18:30",
+  "19:00",
+  "19:30",
+  "20:00",
+  "20:30",
+  "21:00",
+  "21:30",
+].map((value) => ({ label: value, value }));
 
 const guestOptions = Array.from({ length: 12 }, (_, i) => ({
   label: String(i + 1),
   value: i + 1,
-}))
+}));
 
 const seatingOptions = computed(() => [
-  { id: 'terrace' as const, label: t('reservation.seatingTerrace'), hint: t('reservation.seatingTerraceHint') },
-  { id: 'indoor' as const, label: t('reservation.seatingIndoor'), hint: t('reservation.seatingIndoorHint') },
-  { id: 'no-preference' as const, label: t('reservation.seatingAny'), hint: t('reservation.seatingAnyHint') },
-])
+  {
+    id: "terrace" as const,
+    label: t("reservation.seatingTerrace"),
+    hint: t("reservation.seatingTerraceHint"),
+  },
+  {
+    id: "indoor" as const,
+    label: t("reservation.seatingIndoor"),
+    hint: t("reservation.seatingIndoorHint"),
+  },
+  {
+    id: "no-preference" as const,
+    label: t("reservation.seatingAny"),
+    hint: t("reservation.seatingAnyHint"),
+  },
+]);
 
 const activeSeatingHint = computed(
-  () => seatingOptions.value.find((o) => o.id === form.seating)?.hint || '',
-)
+  () => seatingOptions.value.find((o) => o.id === form.seating)?.hint || "",
+);
 
 const occasionOptions = computed(() => [
-  { label: t('reservation.occasionNone'), value: 'none' },
-  { label: t('reservation.occasionDate'), value: 'date-night' },
-  { label: t('reservation.occasionCelebration'), value: 'celebration' },
-  { label: t('reservation.occasionPrivate'), value: 'private' },
-  { label: t('reservation.occasionOther'), value: 'other' },
-])
+  { label: t("reservation.occasionNone"), value: "none" },
+  { label: t("reservation.occasionDate"), value: "date-night" },
+  { label: t("reservation.occasionCelebration"), value: "celebration" },
+  { label: t("reservation.occasionPrivate"), value: "private" },
+  { label: t("reservation.occasionOther"), value: "other" },
+]);
 
 const minDate = computed(() => {
-  const d = new Date()
-  return d.toISOString().slice(0, 10)
-})
+  const d = new Date();
+  return d.toISOString().slice(0, 10);
+});
 
 watch(
   prefill,
   (value) => {
-    if (value.seating) form.seating = value.seating
-    if (value.occasion) form.occasion = value.occasion
-    if (value.seating || value.occasion) step.value = Math.max(step.value, 2)
+    if (value.seating) form.seating = value.seating;
+    if (value.occasion) form.occasion = value.occasion;
+    if (value.seating || value.occasion) step.value = Math.max(step.value, 2);
   },
   { immediate: true, deep: true },
-)
+);
 
 function translateErrors(raw: Record<string, string>) {
-  const out: Record<string, string> = {}
+  const out: Record<string, string> = {};
   for (const [key, message] of Object.entries(raw)) {
-    out[key] = message.startsWith('reservation.errors.') ? t(message) : message
+    out[key] = message.startsWith("reservation.errors.") ? t(message) : message;
   }
-  return out
+  return out;
 }
 
 function validateStep(current: number) {
-  errors.value = {}
+  errors.value = {};
   if (current === 1) {
-    const parsed = reservationSchema.pick({ date: true, time: true, guests: true }).safeParse(form)
+    const parsed = reservationSchema
+      .pick({ date: true, time: true, guests: true })
+      .safeParse(form);
     if (!parsed.success) {
-      errors.value = translateErrors(formatReservationErrors(parsed.error))
-      return false
+      errors.value = translateErrors(formatReservationErrors(parsed.error));
+      return false;
     }
   }
   if (current === 2) {
-    const parsed = reservationSchema.pick({ seating: true, occasion: true }).safeParse(form)
+    const parsed = reservationSchema
+      .pick({ seating: true, occasion: true })
+      .safeParse(form);
     if (!parsed.success) {
-      errors.value = translateErrors(formatReservationErrors(parsed.error))
-      return false
+      errors.value = translateErrors(formatReservationErrors(parsed.error));
+      return false;
     }
   }
-  return true
+  return true;
 }
 
 function nextStep() {
-  if (!validateStep(step.value)) return
-  step.value = Math.min(3, step.value + 1)
+  if (!validateStep(step.value)) return;
+  step.value = Math.min(3, step.value + 1);
 }
 
 function prevStep() {
-  errors.value = {}
-  step.value = Math.max(1, step.value - 1)
+  errors.value = {};
+  step.value = Math.max(1, step.value - 1);
 }
 
 async function submit() {
-  result.value = null
+  result.value = null;
   const parsed = reservationSchema.safeParse({
     ...form,
     guests: Number(form.guests),
     consent: form.consent,
-  })
+  });
 
   if (!parsed.success) {
-    errors.value = translateErrors(formatReservationErrors(parsed.error))
-    step.value = 3
-    return
+    errors.value = translateErrors(formatReservationErrors(parsed.error));
+    step.value = 3;
+    return;
   }
 
-  submitting.value = true
+  submitting.value = true;
   try {
-    const response = await $fetch<ReservationResult>('/api/reservations', {
-      method: 'POST',
+    const response = await $fetch<ReservationResult>("/api/reservations", {
+      method: "POST",
       body: parsed.data,
-    })
-    result.value = response
+    });
+    result.value = response;
     if (response.ok) {
-      form.notes = ''
-      form.consent = false
-      step.value = 1
+      form.notes = "";
+      form.consent = false;
+      step.value = 1;
+    } else if (response.errors) {
+      errors.value = response.errors;
     }
-    else if (response.errors) {
-      errors.value = response.errors
-    }
-  }
-  catch {
+  } catch {
     result.value = {
       ok: false,
-      message: t('reservation.errorGeneric'),
-    }
-  }
-  finally {
-    submitting.value = false
+      message: t("reservation.errorGeneric"),
+    };
+  } finally {
+    submitting.value = false;
   }
 }
 </script>
 
 <template>
-  <section id="reservation" class="relative isolate overflow-hidden bg-background py-section">
+  <section
+    id="reservation"
+    class="relative isolate overflow-hidden bg-background py-section"
+  >
     <CursorSpotlight />
-    <div class="relative z-[1] mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
+    <div
+      class="relative z-[1] mx-auto grid w-[min(100%-2.5rem,72rem)] gap-14 lg:grid-cols-12 lg:items-start lg:gap-16"
+    >
       <div class="lg:col-span-5">
-        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-foreground-light/45">
-          {{ t('reservation.eyebrow') }}
+        <p
+          class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-foreground-light/45"
+        >
+          {{ t("reservation.eyebrow") }}
         </p>
         <span class="mark-rule mark-rule-light" aria-hidden="true" />
-        <h2 class="mt-5 max-w-[9ch] font-display text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.055em] text-foreground-light text-balance">
+        <h2
+          class="mt-5 max-w-[9ch] font-display text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-[0.9] tracking-[-0.055em] text-foreground-light text-balance"
+        >
           {{ title }}
         </h2>
-        <p class="mt-6 max-w-[26rem] text-base leading-[1.75] text-foreground-light/65 md:text-lg">
+        <p
+          class="mt-6 max-w-[26rem] text-base leading-[1.75] text-foreground-light/65 md:text-lg"
+        >
           {{ description }}
         </p>
-        <p class="mt-4 max-w-[26rem] text-sm leading-[1.65] text-foreground-light/40">
-          {{ t('reservation.requestOnly', { name: restaurant.name }) }}
+        <p
+          class="mt-4 max-w-[26rem] text-sm leading-[1.65] text-foreground-light/40"
+        >
+          {{ t("reservation.requestOnly", { name: restaurant.name }) }}
         </p>
 
         <div v-if="phoneHref" class="mt-10">
           <UiButton variant="light" size="lg" :href="phoneHref">
-            {{ t('chrome.call', { phone: phoneDisplay }) }}
+            {{ t("chrome.call", { phone: phoneDisplay }) }}
           </UiButton>
           <p class="mt-3 m-0 text-sm text-foreground-light/40">
-            {{ t('reservation.fastestSameDay') }}
+            {{ t("reservation.fastestSameDay") }}
           </p>
         </div>
       </div>
 
-      <div class="relative overflow-hidden rounded-3xl bg-surface p-7 lg:col-span-7 lg:p-10">
+      <div
+        class="relative overflow-hidden rounded-3xl bg-surface p-7 lg:col-span-7 lg:p-10"
+      >
         <BrandWatermark22
           v-if="result?.ok"
           class="absolute -right-4 top-1/2 -translate-y-1/2"
@@ -192,24 +232,26 @@ async function submit() {
         />
 
         <div v-if="result?.ok" class="relative z-[1]" role="status">
-          <h3 class="m-0 font-display text-3xl font-bold tracking-[-0.03em]">{{ t('reservation.received') }}</h3>
+          <h3 class="m-0 font-display text-3xl font-bold tracking-[-0.03em]">
+            {{ t("reservation.received") }}
+          </h3>
           <p class="my-[0.85rem] mb-5 leading-[1.65] text-muted">
-            {{ t('reservation.thanks', { name: restaurant.name }) }}
+            {{ t("reservation.thanks", { name: restaurant.name }) }}
             <a
               v-if="phoneHref"
               :href="phoneHref"
               class="font-semibold text-foreground underline-offset-2 hover:underline"
-            >{{ phoneDisplay }}</a><template v-else>{{ phoneDisplay }}</template>.
+              >{{ phoneDisplay }}</a
+            ><template v-else>{{ phoneDisplay }}</template
+            >.
           </p>
           <div class="flex flex-wrap gap-3">
-            <UiButton
-              v-if="phoneHref"
-              variant="primary"
-              :href="phoneHref"
-            >
-              {{ t('reservation.callNow') }}
+            <UiButton v-if="phoneHref" variant="primary" :href="phoneHref">
+              {{ t("reservation.callNow") }}
             </UiButton>
-            <UiButton variant="ghost" @click="result = null">{{ t('reservation.sendAnother') }}</UiButton>
+            <UiButton variant="ghost" @click="result = null">{{
+              t("reservation.sendAnother")
+            }}</UiButton>
           </div>
         </div>
 
@@ -218,11 +260,17 @@ async function submit() {
             class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted"
             :aria-label="t('reservation.steps')"
           >
-            <span :class="step === 1 ? 'text-foreground' : 'text-muted'">{{ t('reservation.stepDetails') }}</span>
+            <span :class="step === 1 ? 'text-foreground' : 'text-muted'">{{
+              t("reservation.stepDetails")
+            }}</span>
             <RouteLine :active="step >= 2" />
-            <span :class="step === 2 ? 'text-foreground' : 'text-muted'">{{ t('reservation.stepSeating') }}</span>
+            <span :class="step === 2 ? 'text-foreground' : 'text-muted'">{{
+              t("reservation.stepSeating")
+            }}</span>
             <RouteLine :active="step >= 3" />
-            <span :class="step === 3 ? 'text-foreground' : 'text-muted'">{{ t('reservation.stepContact') }}</span>
+            <span :class="step === 3 ? 'text-foreground' : 'text-muted'">{{
+              t("reservation.stepContact")
+            }}</span>
           </div>
 
           <div v-if="step === 1" class="grid gap-4 lg:grid-cols-12">
@@ -257,14 +305,14 @@ async function submit() {
               v-if="Number(form.guests) >= 6"
               class="m-0 lg:col-span-12 text-sm leading-relaxed text-muted"
             >
-              {{ t('reservation.partyHint') }}
+              {{ t("reservation.partyHint") }}
             </p>
           </div>
 
           <div v-else-if="step === 2" class="grid gap-6">
             <fieldset class="m-0 grid gap-3 border-0 p-0">
               <legend class="mb-1 text-sm font-semibold text-foreground">
-                {{ t('reservation.seatingLegend') }}
+                {{ t("reservation.seatingLegend") }}
               </legend>
 
               <div
@@ -283,7 +331,7 @@ async function submit() {
                     type="radio"
                     name="seating"
                     :value="option.id"
-                  >
+                  />
                   <span
                     class="flex min-h-11 items-center justify-center rounded-full border border-border bg-surface-soft px-4 py-2.5 text-center text-sm font-semibold text-foreground transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-foreground-light"
                   >
@@ -298,7 +346,13 @@ async function submit() {
               >
                 {{ activeSeatingHint }}
               </p>
-              <p v-if="errors.seating" class="m-0 text-xs text-error" role="alert">{{ errors.seating }}</p>
+              <p
+                v-if="errors.seating"
+                class="m-0 text-xs text-error"
+                role="alert"
+              >
+                {{ errors.seating }}
+              </p>
             </fieldset>
 
             <UiSelect
@@ -344,15 +398,31 @@ async function submit() {
               :error="errors.notes"
             />
             <label class="flex gap-3 text-sm leading-6 text-foreground">
-              <input v-model="form.consent" class="mt-[0.2rem] size-[1.1rem]" type="checkbox">
+              <input
+                v-model="form.consent"
+                class="mt-[0.2rem] size-[1.1rem]"
+                type="checkbox"
+              />
               <span>
-                {{ t('reservation.consent') }}
+                {{ t("reservation.consent") }}
               </span>
             </label>
-            <p v-if="errors.consent" class="m-0 text-[0.8125rem] text-error" role="alert">{{ errors.consent }}</p>
+            <p
+              v-if="errors.consent"
+              class="m-0 text-[0.8125rem] text-error"
+              role="alert"
+            >
+              {{ errors.consent }}
+            </p>
           </div>
 
-          <p v-if="result && !result.ok" class="m-0 text-[0.8125rem] text-error" role="alert">{{ result.message }}</p>
+          <p
+            v-if="result && !result.ok"
+            class="m-0 text-[0.8125rem] text-error"
+            role="alert"
+          >
+            {{ result.message }}
+          </p>
 
           <div class="mt-6 flex flex-wrap gap-3">
             <UiButton
@@ -362,7 +432,7 @@ async function submit() {
               :disabled="submitting"
               @click="prevStep"
             >
-              {{ t('reservation.back') }}
+              {{ t("reservation.back") }}
             </UiButton>
             <UiButton
               v-if="step < 3"
@@ -370,7 +440,7 @@ async function submit() {
               variant="primary"
               @click="nextStep"
             >
-              {{ t('reservation.continue') }}
+              {{ t("reservation.continue") }}
             </UiButton>
             <UiButton
               v-else
@@ -378,7 +448,9 @@ async function submit() {
               variant="primary"
               :disabled="submitting"
             >
-              {{ submitting ? t('reservation.sending') : t('reservation.submit') }}
+              {{
+                submitting ? t("reservation.sending") : t("reservation.submit")
+              }}
             </UiButton>
           </div>
         </form>

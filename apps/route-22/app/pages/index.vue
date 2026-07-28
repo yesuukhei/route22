@@ -52,8 +52,8 @@ definePageMeta({
     <HeroFullBleed v-bind="hero" />
     <StatementSection v-bind="home.statement" />
     <StackedPaths v-bind="paths" />
-    <EventsSection v-bind="home.events" />
     <MenuTeaser v-bind="teaser" />
+    <PhilosophySection v-bind="home.philosophy" />
     <QuoteSection v-bind="home.quote" />
     <ReservationSection v-bind="home.reservation" />
     <LocationSection v-bind="home.visit" :restaurant="restaurant" />

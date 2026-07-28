@@ -1,38 +1,38 @@
-import type { Occasion, SeatingPreference } from '../types/reservation'
+import type { Occasion, SeatingPreference } from "../types/reservation";
 
 export interface ReservationPrefill {
-  seating?: SeatingPreference
-  occasion?: Occasion
+  seating?: SeatingPreference;
+  occasion?: Occasion;
 }
 
-const prefill = ref<ReservationPrefill>({})
+const prefill = ref<ReservationPrefill>({});
 
 export function useReservationPrefill() {
   function setPrefill(next: ReservationPrefill) {
-    prefill.value = { ...prefill.value, ...next }
+    prefill.value = { ...prefill.value, ...next };
   }
 
   function clearPrefill() {
-    prefill.value = {}
+    prefill.value = {};
   }
 
   function goToReservation(next?: ReservationPrefill) {
-    if (next) setPrefill(next)
-    if (!import.meta.client) return
+    if (next) setPrefill(next);
+    if (!import.meta.client) return;
 
-    const route = useRoute()
-    const router = useRouter()
-    const localePath = useLocalePath()
-    const homePath = localePath('/')
+    const route = useRoute();
+    const router = useRouter();
+    const localePath = useLocalePath();
+    const homePath = localePath("/");
 
     // From other pages (e.g. /menu, /mn/menu), land on localized home reservation.
     if (route.path !== homePath) {
-      void router.push({ path: homePath, hash: '#reservation' })
-      return
+      void router.push({ path: homePath, hash: "#reservation" });
+      return;
     }
 
-    const { scrollTo } = useSmoothScroll()
-    scrollTo('#reservation')
+    const { scrollTo } = useSmoothScroll();
+    scrollTo("#reservation");
   }
 
   return {
@@ -40,5 +40,5 @@ export function useReservationPrefill() {
     setPrefill,
     clearPrefill,
     goToReservation,
-  }
+  };
 }
